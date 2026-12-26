@@ -1255,6 +1255,205 @@ button {
   .control-ribbon { padding: 8px 14px; }
 }
 
+
+/* ===== Compact Mobile Key Strip (hidden on desktop unless fit-mode) ===== */
+.fit-key-mini {
+  display: none;
+  align-items: center;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.fit-key-mini button {
+  width: 28px;
+  height: 30px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fit-key-mini button:hover { background: var(--accent-soft); color: var(--accent); }
+.fit-key-mini .fit-key-val {
+  min-width: 30px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  padding: 0 3px;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  line-height: 30px;
+}
+
+.fit-setlist-mini {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.fit-setlist-mini button {
+  width: 26px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface-2);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.fit-setlist-mini button:disabled { opacity: 0.3; }
+
+/* ===== One-Screen Fit Mode (一頁全顯) ===== */
+body.fit-mode .topbar {
+  padding: 5px 10px;
+  min-height: 44px;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+body.fit-mode .topbar-left {
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+body.fit-mode .topbar-sub,
+body.fit-mode .topbar-code,
+body.fit-mode #btnAddToSetlist,
+body.fit-mode #btnEditSong,
+body.fit-mode #btnPrint {
+  display: none !important;
+}
+body.fit-mode .topbar-title {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.fit-mode .topbar-right {
+  flex-wrap: nowrap;
+  gap: 5px;
+  flex-shrink: 0;
+}
+body.fit-mode .fit-key-mini.has-chords {
+  display: inline-flex;
+}
+body.fit-mode .fit-setlist-mini.has-setlist {
+  display: inline-flex;
+}
+body.fit-mode:not(.fit-tools-open) .control-ribbon,
+body.fit-mode:not(.fit-tools-open) .capo-bar {
+  display: none !important;
+}
+body.fit-mode .stage-scroll {
+  padding: 6px 8px 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body.fit-mode .sheet-paper {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+body.fit-mode .sheet-header-block,
+body.fit-mode .chord-summary-box,
+body.fit-mode .drive-files-card,
+body.fit-mode .setlist-nav-bar {
+  display: none !important;
+}
+body.fit-mode .sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  transform-origin: top left;
+}
+body.fit-mode .sheet-paper.fit-two-col .sheet-body {
+  column-count: 2 !important;
+  column-gap: 14px !important;
+  column-rule: 1px solid var(--border-subtle);
+  column-fill: auto;
+}
+body.fit-mode .cp-section {
+  margin-bottom: var(--fit-sec-gap, 7px);
+  break-inside: avoid;
+}
+body.fit-mode .cp-section-label {
+  font-size: var(--fit-label-size, 9.5px);
+  padding: 1px 6px;
+  margin-bottom: 3px;
+  border-radius: 3px;
+}
+body.fit-mode .cp-line {
+  margin-bottom: var(--fit-line-gap, 3px);
+  line-height: 1.15;
+}
+body.fit-mode .cp-line.instrumental {
+  padding: 2px 6px;
+  gap: 3px;
+  margin-bottom: var(--fit-line-gap, 3px);
+}
+body.fit-mode .cp-chord-row {
+  min-height: calc(var(--fit-chord-size, 10px) + 3px);
+  margin-bottom: 1px;
+  padding-right: 3px;
+  gap: 2px;
+}
+body.fit-mode .cp-chord {
+  font-size: var(--fit-chord-size, 10px);
+  padding: 0 3px;
+  border-radius: 3px;
+  line-height: 1.15;
+}
+body.fit-mode .cp-nash {
+  font-size: calc(var(--fit-chord-size, 10px) - 0.5px);
+  padding: 0 3px;
+  border-radius: 3px;
+  line-height: 1.15;
+}
+body.fit-mode .cp-lyric {
+  font-size: var(--fit-lyric-size, 13px);
+  letter-spacing: 0.01em;
+}
+body.fit-mode .cp-bar-sep {
+  font-size: var(--fit-chord-size, 10px);
+  padding: 0 1px;
+}
+body.fit-mode .cp-blank-gap {
+  height: 4px !important;
+}
+body.fit-mode .btn-fit-active {
+  background: var(--accent) !important;
+  color: #FFF !important;
+  border-color: var(--accent) !important;
+}
+body.fit-mode .mobile-menu-btn {
+  width: 32px;
+  height: 30px;
+}
+
+/* Mobile compactness even when Fit Mode is off */
+@media (max-width: 640px) {
+  .topbar { padding: 8px 10px; gap: 6px; }
+  .topbar-title { font-size: 16px; }
+  .topbar-sub { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .control-ribbon { padding: 6px 10px; gap: 6px; }
+  .capo-bar { padding: 5px 10px; font-size: 11.5px; }
+  .btn-sm { padding: 4px 7px; font-size: 11.5px; }
+  .sheet-song-title { font-size: 22px; }
+  body.fit-mode .topbar-title { max-width: 34vw; }
+}
+
 /* ===== Print Styles ===== */
 @media print {
   html, body { height: auto; overflow: visible; background: #FFF; color: #000; }
@@ -1340,6 +1539,17 @@ button {
         </div>
       </div>
       <div class="topbar-right" id="topbarActions">
+        <div class="fit-key-mini" id="fitKeyMini" title="快速升降 Key">
+          <button id="btnFitKeyDown" aria-label="降半音">−</button>
+          <span class="fit-key-val" id="fitKeyVal">C</span>
+          <button id="btnFitKeyUp" aria-label="升半音">+</button>
+        </div>
+        <div class="fit-setlist-mini" id="fitSetlistMini" title="歌單上/下一首">
+          <button id="btnFitPrev" aria-label="上一首">‹</button>
+          <button id="btnFitNext" aria-label="下一首">›</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnFitScreen" title="一頁完整顯示全首歌（免捲動）">一頁全顯</button>
+        <button class="btn btn-secondary btn-sm" id="btnFitTools" style="display:none;" title="展開／收合調性與顯示工具列">工具</button>
         <button class="btn btn-secondary btn-sm" id="btnAddToSetlist">+ 加入歌單</button>
         <button class="btn btn-secondary btn-sm" id="btnEditSong">編輯 / 輸入和弦譜</button>
         <button class="btn btn-secondary btn-sm" id="btnPrint" title="列印或存成 PDF">列印 / PDF</button>
@@ -1734,6 +1944,10 @@ button {
     displayMode: 'chords',  // chords | nashville | both | lyrics
     lyricSize: 19,
     twoCol: false,
+    fitMode: (localStorage.getItem('cog_fit_mode') !== null)
+      ? localStorage.getItem('cog_fit_mode') === '1'
+      : (window.innerWidth <= 640),
+    fitToolsOpen: false,
     theme: localStorage.getItem('cog_theme') || 'light',
     autoScrollActive: false,
     autoScrollPaused: false,
@@ -1997,6 +2211,8 @@ button {
       `;
       const bAdd = document.getElementById('btnAddChordsToLyrics');
       if (bAdd) bAdd.onclick = () => openEditorModal(song);
+      syncFitControls(song, '', '');
+      if (state.fitMode) requestAnimationFrame(() => fitSongToViewport());
       return;
     }
 
@@ -2089,13 +2305,161 @@ button {
         ${setlistNavHtml}
       </article>
     `;
+    syncFitControls(song, targetKey, displayKey);
+    if (state.fitMode) {
+      requestAnimationFrame(() => fitSongToViewport());
+    }
+  }
+
+  function syncFitControls(song, targetKey, displayKey) {
+    const hasChords = Boolean(song && song.cp && !song.lo);
+    const keyMini = document.getElementById('fitKeyMini');
+    const keyVal = document.getElementById('fitKeyVal');
+    if (keyMini && keyVal) {
+      keyMini.classList.toggle('has-chords', hasChords);
+      if (hasChords) {
+        keyVal.textContent = state.capoFret > 0 ? `${targetKey}(C${state.capoFret})` : targetKey;
+      }
+    }
+    const slMini = document.getElementById('fitSetlistMini');
+    const btnPrev = document.getElementById('btnFitPrev');
+    const btnNext = document.getElementById('btnFitNext');
+    if (slMini && btnPrev && btnNext) {
+      const sl = state.activeSetlistId ? dataStore.setlists.find(x => x.id === state.activeSetlistId) : null;
+      const idx = (sl && song) ? sl.items.findIndex(it => it.code === song.c) : -1;
+      slMini.classList.toggle('has-setlist', idx !== -1);
+      if (idx !== -1) {
+        btnPrev.disabled = idx <= 0;
+        btnNext.disabled = idx >= sl.items.length - 1;
+        btnPrev.onclick = () => {
+          if (idx > 0) {
+            const p = sl.items[idx - 1];
+            selectSong(p.code, sl.id, p.targetKey || null);
+          }
+        };
+        btnNext.onclick = () => {
+          if (idx < sl.items.length - 1) {
+            const n = sl.items[idx + 1];
+            selectSong(n.code, sl.id, n.targetKey || null);
+          }
+        };
+      }
+    }
+  }
+
+  function applyFitModeUI() {
+    const on = state.fitMode && state.tab !== 'tool';
+    document.body.classList.toggle('fit-mode', on);
+    document.body.classList.toggle('fit-tools-open', on && state.fitToolsOpen);
+    const btnFit = document.getElementById('btnFitScreen');
+    const btnTools = document.getElementById('btnFitTools');
+    if (btnFit) {
+      btnFit.classList.toggle('btn-fit-active', state.fitMode);
+      btnFit.textContent = state.fitMode ? '捲動' : '一頁全顯';
+    }
+    if (btnTools) {
+      btnTools.style.display = on ? 'inline-flex' : 'none';
+      btnTools.classList.toggle('btn-fit-active', state.fitToolsOpen);
+    }
+    if (on) {
+      stopAutoScroll();
+      requestAnimationFrame(() => fitSongToViewport());
+    } else {
+      const bodyEl = document.querySelector('.sheet-body');
+      const paperEl = document.querySelector('.sheet-paper');
+      if (bodyEl) {
+        bodyEl.style.transform = '';
+        bodyEl.style.width = '';
+      }
+      if (paperEl) paperEl.classList.remove('fit-two-col');
+    }
+  }
+
+  function fitSongToViewport() {
+    if (!state.fitMode || state.tab === 'tool') return;
+    const paper = document.querySelector('.sheet-paper');
+    const body = document.querySelector('.sheet-body');
+    if (!paper || !body) return;
+
+    body.style.transform = '';
+    body.style.width = '';
+    paper.classList.remove('fit-two-col');
+
+    const availW = body.clientWidth;
+    const availH = body.clientHeight;
+    if (availW <= 40 || availH <= 40) return;
+
+    function testLayout(useTwoCol, lyricPx) {
+      paper.classList.toggle('fit-two-col', useTwoCol);
+      const chordPx = Math.max(7.5, +(lyricPx * 0.76).toFixed(2));
+      const labelPx = Math.max(7.5, +(lyricPx * 0.68).toFixed(2));
+      const lineGap = lyricPx >= 15 ? 4 : (lyricPx >= 12 ? 2.5 : 1.5);
+      const secGap = lyricPx >= 15 ? 8 : (lyricPx >= 12 ? 5 : 3);
+      paper.style.setProperty('--fit-lyric-size', lyricPx + 'px');
+      paper.style.setProperty('--fit-chord-size', chordPx + 'px');
+      paper.style.setProperty('--fit-label-size', labelPx + 'px');
+      paper.style.setProperty('--fit-line-gap', lineGap + 'px');
+      paper.style.setProperty('--fit-sec-gap', secGap + 'px');
+      const fitsH = body.scrollHeight <= availH + 1;
+      const fitsW = body.scrollWidth <= availW + 1;
+      return fitsH && fitsW;
+    }
+
+    function bestFontFor(useTwoCol, minPx, maxPx) {
+      if (!testLayout(useTwoCol, minPx)) return 0;
+      let lo = minPx, hi = maxPx, best = minPx;
+      for (let i = 0; i < 9; i++) {
+        const mid = +((lo + hi) / 2).toFixed(2);
+        if (testLayout(useTwoCol, mid)) {
+          best = mid;
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      return best;
+    }
+
+    const maxFont = window.innerWidth <= 500 ? 19 : 24;
+    const best1 = bestFontFor(false, 9.5, maxFont);
+    const best2 = availW >= 340 ? bestFontFor(true, 9.0, Math.min(maxFont, 18)) : 0;
+
+    // On narrow portrait phones (<520px), strongly prefer unbroken 1-column down to 11px
+    // (only switch to 2-column on very long songs or wide landscape/iPad screens!)
+    const oneColMinComfort = availW < 520 ? 11.0 : 15.0;
+    let chosenTwoCol = false;
+    let chosenSize = best1;
+    if (best2 > 0 && (best1 === 0 || (best1 < oneColMinComfort && best2 > best1 + 1.0))) {
+      chosenTwoCol = true;
+      chosenSize = best2;
+    }
+
+    if (chosenSize > 0) {
+      testLayout(chosenTwoCol, chosenSize);
+      return;
+    }
+
+    // Fallback for ultra-long songs: 2-col at 9.5px + crisp scale so 100% fits!
+    const useTwo = availW >= 320;
+    testLayout(useTwo, 9.5);
+    body.style.overflow = 'visible';
+    const contentW = body.scrollWidth;
+    const contentH = body.scrollHeight;
+    const scaleX = contentW > availW ? availW / contentW : 1;
+    const scaleY = contentH > availH ? availH / contentH : 1;
+    const scale = Math.min(scaleX, scaleY, 1);
+    if (scale < 0.995) {
+      body.style.transform = `scale(${scale.toFixed(4)})`;
+      body.style.width = (100 / scale).toFixed(2) + '%';
+    }
+    body.style.overflow = 'hidden';
   }
 
   function renderChordProHtml(cpText, semitones, useFlat, keyForNashville, displayMode) {
     const sections = parseChordPro(cpText);
     return sections.map(sec => {
       const linesHtml = sec.lines.map(line => {
-        if (line.type === 'blank') return `<div style="height:10px;"></div>`;
+        if (line.type === 'blank') return `<div class="cp-blank-gap" style="height:10px;"></div>`;
         if (line.type === 'instrumental') {
           if (displayMode === 'lyrics') return '';
           const partsHtml = line.parts.map(p => {
@@ -2334,6 +2698,7 @@ button {
     updateTabsUI();
     renderSidebar();
     renderMainStage();
+    applyFitModeUI();
   }
 
   function updateTabsUI() {
@@ -2764,6 +3129,28 @@ button {
     };
     document.getElementById('btnScrollClose').onclick = stopAutoScroll;
 
+    // One-Screen Fit Mode controls
+    document.getElementById('btnFitScreen').onclick = () => {
+      state.fitMode = !state.fitMode;
+      if (!state.fitMode) state.fitToolsOpen = false;
+      localStorage.setItem('cog_fit_mode', state.fitMode ? '1' : '0');
+      applyFitModeUI();
+      showToast(state.fitMode ? '已切換「一頁全顯」模式（免捲動看全曲）' : '已切換標準捲動模式');
+    };
+    document.getElementById('btnFitTools').onclick = () => {
+      state.fitToolsOpen = !state.fitToolsOpen;
+      applyFitModeUI();
+    };
+    document.getElementById('btnFitKeyDown').onclick = () => document.getElementById('btnKeyDown').click();
+    document.getElementById('btnFitKeyUp').onclick = () => document.getElementById('btnKeyUp').click();
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.fitMode) fitSongToViewport();
+      }, 120);
+    });
+
     // Theme & Print
     document.getElementById('btnTheme').onclick = () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -2835,6 +3222,7 @@ button {
   bindEvents();
   renderSidebar();
   renderMainStage();
+  applyFitModeUI();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
