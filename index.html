@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>COG 敬拜隊 詩歌本 — 離線互動和弦與升降 Key 系統</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3471B'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3ECOG%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
@@ -1454,6 +1454,211 @@ body.fit-mode .mobile-menu-btn {
   body.fit-mode .topbar-title { max-width: 34vw; }
 }
 
+
+/* ===== iOS Safe Area & Dynamic Viewport Height ===== */
+html, body, .app-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+.sidebar {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.topbar {
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+body.fit-mode .topbar {
+  padding-top: max(5px, env(safe-area-inset-top, 0px));
+  padding-left: max(10px, env(safe-area-inset-left, 0px));
+  padding-right: max(10px, env(safe-area-inset-right, 0px));
+}
+body.fit-mode .stage-scroll {
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+
+/* ===== Zen Fullscreen Stage Mode (Tap sheet to hide topbar) ===== */
+body.zen-mode .topbar,
+body.zen-mode .control-ribbon,
+body.zen-mode .capo-bar {
+  display: none !important;
+}
+body.zen-mode .stage-scroll {
+  padding-top: max(6px, env(safe-area-inset-top, 0px));
+}
+.zen-exit-pill {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top, 0px));
+  right: 10px;
+  z-index: 60;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(31, 29, 26, 0.72);
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  display: none;
+  box-shadow: var(--shadow-sm);
+}
+body.zen-mode .zen-exit-pill { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ===== Visual Metronome Beat Bar & Floating Popover ===== */
+.metro-pulse-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 90;
+  pointer-events: none;
+  background: transparent;
+  transition: opacity 0.08s ease;
+}
+.metro-pulse-bar.beat-strong { background: var(--accent); opacity: 1; }
+.metro-pulse-bar.beat-weak { background: var(--sage); opacity: 0.75; }
+.metro-pulse-bar.beat-off { opacity: 0; }
+
+.metro-pill {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 6px 12px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-lg);
+  z-index: 55;
+  font-size: 12px;
+  max-width: 96vw;
+}
+.metro-pill.visible { display: flex; }
+.metro-dots { display: inline-flex; gap: 4px; align-items: center; }
+.metro-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border);
+  transition: transform 0.08s, background 0.08s;
+}
+.metro-dot.active-strong { background: var(--accent); transform: scale(1.35); }
+.metro-dot.active-weak { background: var(--sage); transform: scale(1.2); }
+
+/* ===== Favorites & Recent Quick Filters ===== */
+.quick-filter-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.qf-chip {
+  flex: 1;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: all 0.14s;
+}
+.qf-chip:hover { border-color: var(--border); color: var(--text-primary); }
+.qf-chip.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.star-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: transform 0.12s, color 0.12s;
+}
+.star-btn:hover { transform: scale(1.12); color: #D98A1A; }
+.star-btn.starred { color: #E09319; opacity: 1 !important; }
+
+/* ===== Clickable Chord Pills & Chord Diagram Modal ===== */
+.cp-chord {
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.12s;
+}
+.cp-chord:hover {
+  filter: brightness(0.93);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .cp-chord:hover { filter: brightness(1.15); }
+
+.chord-diagram-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 560px) {
+  .chord-diagram-grid { grid-template-columns: 1fr; }
+}
+.diagram-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+}
+.diagram-card h4 {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* ===== Setlist Action Buttons ===== */
+.sl-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sl-move-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sl-move-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* ===== Multi-Song Print Container ===== */
+#printSetlistContainer { display: none; }
+@media print {
+  body.printing-setlist .app-shell { display: none !important; }
+  body.printing-setlist #printSetlistContainer {
+    display: block !important;
+    padding: 0;
+  }
+  .print-setlist-page {
+    page-break-after: always;
+    break-after: page;
+    padding: 4mm 0;
+  }
+  .print-setlist-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
 /* ===== Print Styles ===== */
 @media print {
   html, body { height: auto; overflow: visible; background: #FFF; color: #000; }
@@ -1504,6 +1709,11 @@ body.fit-mode .mobile-menu-btn {
         <input type="text" id="searchInput" placeholder="搜尋歌名、編號 (如 07-061)、歌詞、Key..." autocomplete="off">
         <button class="search-clear" id="searchClear" title="清除搜尋">&times;</button>
       </div>
+      <div class="quick-filter-row" id="quickFilterRow">
+        <button class="qf-chip active" data-qf="all">全部</button>
+        <button class="qf-chip" data-qf="fav">⭐ 收藏 <span id="favCountBadge"></span></button>
+        <button class="qf-chip" data-qf="recent">🕘 最近</button>
+      </div>
       <div class="cat-strip" id="catStrip"></div>
     </div>
 
@@ -1550,6 +1760,7 @@ body.fit-mode .mobile-menu-btn {
         </div>
         <button class="btn btn-secondary btn-sm" id="btnFitScreen" title="一頁完整顯示全首歌（免捲動）">一頁全顯</button>
         <button class="btn btn-secondary btn-sm" id="btnFitTools" style="display:none;" title="展開／收合調性與顯示工具列">工具</button>
+        <button class="icon-btn star-btn" id="btnStarSong" title="收藏此詩歌">☆</button>
         <button class="btn btn-secondary btn-sm" id="btnAddToSetlist">+ 加入歌單</button>
         <button class="btn btn-secondary btn-sm" id="btnEditSong">編輯 / 輸入和弦譜</button>
         <button class="btn btn-secondary btn-sm" id="btnPrint" title="列印或存成 PDF">列印 / PDF</button>
@@ -1588,6 +1799,8 @@ body.fit-mode .mobile-menu-btn {
         </div>
 
         <button class="btn btn-secondary btn-sm" id="btnToggleCols" title="切換單欄 / 雙欄 (適合 iPad 橫屏)">雙欄</button>
+        <button class="btn btn-secondary btn-sm" id="btnMetronome" title="視覺／聲音節拍器">♩ 節拍</button>
+        <button class="btn btn-secondary btn-sm" id="btnWakeLock" title="防止手機／iPad 自動鎖屏">☀ 防休眠</button>
         <button class="btn btn-secondary btn-sm" id="btnAutoScroll" title="開啟自動捲動">自動捲動</button>
       </div>
     </div>
@@ -1657,6 +1870,38 @@ body.fit-mode .mobile-menu-btn {
     <div class="modal-body" id="setlistModalBody"></div>
   </div>
 </div>
+
+<!-- Visual Metronome Top Pulse & Floating Controller -->
+<div class="metro-pulse-bar beat-off" id="metroPulseBar"></div>
+<button class="zen-exit-pill" id="btnZenExit">☰ 顯示工具列</button>
+
+<div class="metro-pill" id="metroPill">
+  <button class="btn btn-primary btn-sm" id="btnMetroToggle">停止</button>
+  <div class="metro-dots" id="metroDots"></div>
+  <button class="step-btn" id="btnMetroDown" style="width:24px;height:24px;font-size:13px;">−</button>
+  <strong id="metroBpmVal" style="font-family:var(--font-mono); min-width:46px; text-align:center;">72 BPM</strong>
+  <button class="step-btn" id="btnMetroUp" style="width:24px;height:24px;font-size:13px;">+</button>
+  <button class="btn btn-secondary btn-sm" id="btnMetroTap" title="連續點擊測速">測速</button>
+  <button class="btn btn-secondary btn-sm" id="btnMetroSound" title="切換靜音閃拍 / 滴答聲">🔇 靜音</button>
+  <button class="btn btn-ghost btn-sm" id="btnMetroClose">&times;</button>
+</div>
+
+<!-- Chord Diagram Popover Modal (Piano + Guitar SVG) -->
+<div class="modal-backdrop" id="chordModal">
+  <div class="modal-box" style="width:min(560px, 94vw);">
+    <div class="modal-head">
+      <div>
+        <h2 id="chordModalTitle" style="font-family:var(--font-mono);">G</h2>
+        <div id="chordModalNotes" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+      </div>
+      <button class="icon-btn" id="btnCloseChordModal">&times;</button>
+    </div>
+    <div class="modal-body" id="chordModalBody"></div>
+  </div>
+</div>
+
+<!-- Multi-Page Setlist Print Container -->
+<div id="printSetlistContainer"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -1899,6 +2144,271 @@ body.fit-mode .mobile-menu-btn {
     return out.join('\n');
   }
 
+
+  /* =========================================================
+     1B. VARIANT & SIMPLIFIED-TRADITIONAL SEARCH NORMALIZER
+     ========================================================= */
+  const SEARCH_CHAR_MAP = (function() {
+    const pairs = [
+      '于於','责責','连連','么麼','什甚','众眾','属屬','着著','祢你','您你','祂他','牠他','裏裡','里裡','臺台','爲為','为為',
+      '赞讚','圣聖','灵靈','爱愛','荣榮','万萬','国國','权權','祷禱',
+      '献獻','颂頌','欢歡','乐樂','声聲','扬揚','听聽','见見','开開',
+      '关關','来來','归歸','让讓','从從','与與','无無','穷窮','尽盡',
+      '这這','边邊','进進','过過','还還','远遠','历歷','应應','许許',
+      '愿願','显顯','飞飛','云雲','风風','体體','头頭','脸臉','泪淚',
+      '伤傷','医醫','宝寶','贵貴','洁潔','净淨','满滿','丰豐','胜勝',
+      '战戰','敌敵','惧懼','忧憂','虑慮','软軟','强強','壮壯','胆膽',
+      '实實','坚堅','导導','领領','随隨','紧緊','护護','荫蔭','寻尋',
+      '唤喚','苏甦','兴興','复復','亲親','热熱','烧燒','点點','灯燈',
+      '辉輝','灿燦','烂爛','门門','坛壇','墙牆','阶階','经經','诗詩',
+      '词詞','调調','节節','约約','创創','赎贖','赐賜','泽澤','怜憐',
+      '悯憫','义義','诚誠','谦謙','顺順','仆僕','众眾','军軍','稣穌',
+      '弥彌','赛賽','亚亞','当當','时時','岁歲','恒恆','旧舊','纯純',
+      '专專','独獨','单單','双雙','两兩','几幾','个個','们們','会會',
+      '对對','说說','话話','语語','请請','谢謝','认認','识識','记記',
+      '忆憶','叹嘆','惊驚','动動','摇搖','冲衝','击擊','释釋','捆綑',
+      '绑綁','压壓','阳陽','阴陰','蓝藍','图圖','画畫','写寫','学學',
+      '习習','练練','传傳','递遞','达達','处處','样樣','种種','类類',
+      '题題','难難','离離','别別','变變','转轉','换換','给給','绝絕',
+      '断斷','续續','结結','总總','终終','线線','细細','织織','网網',
+      '罗羅','罚罰','审審','证證','証證','评評','论論','设設','计計',
+      '报報','问問','响響','韵韻','弹彈','举舉','拥擁','牵牽','携攜',
+      '赏賞','赠贈','礼禮','饼餅','树樹','鸟鳥','鹰鷹','鸽鴿','狮獅',
+      '长長','门門','问問','间間','闻聞','发發','华華','气氣','后後',
+      '面麵','启啟','祇只','众眾','卫衛','广廣','庆慶','庄莊','应應',
+      '怀懷','态態','总總','恋戀','恶惡','恳懇','惧懼','惨慘','惩懲',
+      '惫憊','凭憑','宪憲','宝寶','实實','宠寵','审審','寻尋','将將',
+      '专專','对對','导導','层層','属屬','岁歲','岂豈','岗崗','岛島',
+      '峡峽','崭嶄','带帶','帮幫','师師','席席','帐帳','广廣','库庫',
+      '庙廟','废廢','开開','异異','弃棄','张張','弥彌','弯彎','弹彈',
+      '强強','归歸','录錄','彻徹','征徵','径徑','悬懸','惊驚','惧懼'
+    ];
+    const m = {};
+    for (const p of pairs) {
+      if (p.length === 2) m[p[0]] = p[1];
+    }
+    return m;
+  })();
+
+  function normalizeSearchText(str) {
+    if (!str) return '';
+    let out = '';
+    const lower = String(str).toLowerCase();
+    for (let i = 0; i < lower.length; i++) {
+      const ch = lower[i];
+      out += SEARCH_CHAR_MAP[ch] || ch;
+    }
+    return out;
+  }
+
+  /* =========================================================
+     1C. PIANO & GUITAR CHORD DIAGRAM SVG ENGINE (100% OFFLINE)
+     ========================================================= */
+  function parseChordIntervals(chordStr) {
+    const trimmed = (chordStr || '').trim();
+    const m = CHORD_RE.exec(trimmed);
+    if (!m) return null;
+    const rootSemi = noteToSemi(m[1] + m[2]);
+    if (rootSemi === null) return null;
+    const q = (m[3] || '').replace(/\s+/g, '');
+    const bassSemi = m[4] ? noteToSemi(m[4] + (m[5] || '')) : null;
+
+    let ivs = [0, 4, 7]; // major default
+    const ql = q.toLowerCase();
+    if (/^m(?!aj)/.test(ql) || /^min/.test(ql)) {
+      ivs = [0, 3, 7];
+    }
+    if (ql.includes('dim') || ql.includes('°')) {
+      ivs = ql.includes('7') ? [0, 3, 6, 9] : [0, 3, 6];
+    } else if (ql.includes('aug') || ql.includes('+')) {
+      ivs = [0, 4, 8];
+    } else if (ql.includes('sus2')) {
+      ivs = [0, 2, 7];
+    } else if (ql.includes('sus4') || ql.includes('sus')) {
+      ivs = [0, 5, 7];
+    }
+
+    if (ql.includes('maj7') || /M7/.test(q)) {
+      if (!ivs.includes(11)) ivs.push(11);
+    } else if (ql.includes('maj9') || /M9/.test(q)) {
+      ivs.push(11, 14);
+    } else if (ql.includes('7')) {
+      if (!ql.includes('dim7') && !ivs.includes(10)) ivs.push(10);
+    }
+    if (ql.includes('b5') || ql.includes('-5')) {
+      ivs = ivs.map(x => x === 7 ? 6 : x);
+    }
+    if (ql.includes('6') && !ql.includes('13')) {
+      if (!ivs.includes(9)) ivs.push(9);
+    }
+    if (ql.includes('add9') || ql.includes('add2') || /^2$/.test(ql) || /^m2$/.test(ql)) {
+      if (!ivs.includes(2)) ivs.push(2);
+    } else if (ql.includes('9') && !ql.includes('b9')) {
+      if (!ivs.includes(10) && !ivs.includes(11)) ivs.push(10);
+      ivs.push(14);
+    } else if (ql.includes('b9')) {
+      ivs.push(13);
+    }
+    if (ql.includes('11')) {
+      if (!ivs.includes(10) && !ivs.includes(11)) ivs.push(10);
+      ivs.push(17);
+    }
+    if (ql.includes('13')) {
+      if (!ivs.includes(10) && !ivs.includes(11)) ivs.push(10);
+      ivs.push(21);
+    }
+
+    const uniqueIvs = Array.from(new Set(ivs)).sort((a, b) => a - b);
+    const notes = uniqueIvs.map(iv => (rootSemi + iv) % 12);
+    return { name: trimmed, rootSemi, bassSemi, intervals: uniqueIvs, notes, quality: q };
+  }
+
+  function renderPianoSvg(info) {
+    const whiteOrder = [0, 2, 4, 5, 7, 9, 11];
+    const blackMap = { 1: 0.65, 3: 1.65, 6: 3.65, 8: 4.65, 10: 5.65 };
+    const wKeyW = 24, wKeyH = 92, bKeyW = 15, bKeyH = 56;
+    const totalW = 14 * wKeyW;
+
+    // Place chord tones starting from first octave root, plus optional bass below
+    const activeSet = new Set();
+    const bassKey = info.bassSemi !== null ? info.bassSemi : info.rootSemi;
+    activeSet.add(bassKey);
+    const startOct = (info.bassSemi !== null && info.rootSemi < info.bassSemi) ? 12 : 0;
+    for (const iv of info.intervals) {
+      let k = startOct + info.rootSemi + iv;
+      if (k >= 24) k -= 12;
+      activeSet.add(k);
+    }
+
+    let whites = '';
+    let blacks = '';
+    for (let oct = 0; oct < 2; oct++) {
+      for (let i = 0; i < 7; i++) {
+        const semi = oct * 12 + whiteOrder[i];
+        const x = (oct * 7 + i) * wKeyW;
+        const isBass = semi === bassKey;
+        const isChord = activeSet.has(semi);
+        const fill = isBass ? '#316453' : (isChord ? '#E06B34' : '#FFFFFF');
+        whites += `<rect x="${x}" y="0" width="${wKeyW}" height="${wKeyH}" fill="${fill}" stroke="#8A8377" stroke-width="1" rx="2"/>`;
+        if (isChord || isBass) {
+          const lbl = SHARP_NOTES[semi % 12];
+          whites += `<text x="${x + wKeyW/2}" y="${wKeyH - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF" font-family="sans-serif">${lbl}</text>`;
+        }
+      }
+      for (const [bSemiStr, pos] of Object.entries(blackMap)) {
+        const semi = oct * 12 + Number(bSemiStr);
+        const x = (oct * 7 + pos) * wKeyW;
+        const isBass = semi === bassKey;
+        const isChord = activeSet.has(semi);
+        const fill = isBass ? '#285747' : (isChord ? '#C94E1A' : '#252422');
+        blacks += `<rect x="${x}" y="0" width="${bKeyW}" height="${bKeyH}" fill="${fill}" stroke="#111" stroke-width="1" rx="2"/>`;
+        if (isChord || isBass) {
+          blacks += `<circle cx="${x + bKeyW/2}" cy="${bKeyH - 9}" r="3.2" fill="#FFF"/>`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${totalW} ${wKeyH + 2}" width="100%" style="max-width:340px; height:auto;">${whites}${blacks}</svg>`;
+  }
+
+  const OPEN_GUITAR_DB = {
+    'C': [-1,3,2,0,1,0], 'Cm': [-1,3,5,5,4,3], 'C7': [-1,3,2,3,1,0], 'Cmaj7': [-1,3,2,0,0,0], 'Cm7': [-1,3,5,3,4,3], 'Csus4': [-1,3,3,0,1,1], 'Cadd9': [-1,3,2,0,3,0],
+    'D': [-1,-1,0,2,3,2], 'Dm': [-1,-1,0,2,3,1], 'D7': [-1,-1,0,2,1,2], 'Dmaj7': [-1,-1,0,2,2,2], 'Dm7': [-1,-1,0,2,1,1], 'Dsus4': [-1,-1,0,2,3,3], 'Dsus2': [-1,-1,0,2,3,0], 'Dadd2': [-1,-1,0,2,3,0],
+    'E': [0,2,2,1,0,0], 'Em': [0,2,2,0,0,0], 'E7': [0,2,0,1,0,0], 'Emaj7': [0,2,1,1,0,0], 'Em7': [0,2,2,0,3,0], 'Esus4': [0,2,2,2,0,0],
+    'F': [1,3,3,2,1,1], 'Fm': [1,3,3,1,1,1], 'Fmaj7': [-1,-1,3,2,1,0], 'F7': [1,3,1,2,1,1], 'Fm7': [1,3,1,1,1,1],
+    'G': [3,2,0,0,0,3], 'Gm': [3,5,5,3,3,3], 'G7': [3,2,0,0,0,1], 'Gmaj7': [3,2,0,0,0,2], 'Gm7': [3,5,3,3,3,3], 'Gsus4': [3,3,0,0,1,3], 'Gsus2': [3,0,0,0,3,3],
+    'A': [-1,0,2,2,2,0], 'Am': [-1,0,2,2,1,0], 'A7': [-1,0,2,0,2,0], 'Amaj7': [-1,0,2,1,2,0], 'Am7': [-1,0,2,0,1,0], 'Asus4': [-1,0,2,2,3,0], 'Asus2': [-1,0,2,2,0,0],
+    'B': [-1,2,4,4,4,2], 'Bm': [-1,2,4,4,3,2], 'B7': [-1,2,1,2,0,2], 'Bm7': [-1,2,0,2,0,2], 'Bsus4': [-1,2,4,4,5,2],
+    'Bb': [-1,1,3,3,3,1], 'Bbm': [-1,1,3,3,2,1], 'Eb': [-1,-1,1,3,4,3], 'Ab': [4,6,6,5,4,4], 'Db': [-1,4,6,6,6,4], 'F#': [2,4,4,3,2,2], 'F#m': [2,4,4,2,2,2], 'F#m7': [2,4,2,2,2,2], 'C#m': [-1,4,6,6,5,4], 'C#m7': [-1,4,6,4,5,4], 'G#m': [4,6,6,4,4,4], 'D/F#': [2,0,0,2,3,2], 'G/B': [-1,2,0,0,3,3], 'C/E': [0,3,2,0,1,0], 'C/G': [3,3,2,0,1,0], 'F/A': [-1,0,3,2,1,1], 'A/C#': [-1,4,2,2,2,0], 'E/G#': [4,2,2,1,0,0]
+  };
+
+  function getGuitarVoicing(info) {
+    // 1. Exact DB lookup (including common slash chords)
+    if (OPEN_GUITAR_DB[info.name]) return OPEN_GUITAR_DB[info.name];
+    const baseRootSharp = SHARP_NOTES[info.rootSemi];
+    const baseRootFlat = FLAT_NOTES[info.rootSemi];
+    const cleanQ = (info.quality || '').replace(/\(.*?\)/g, '');
+    const candidates = [
+      baseRootSharp + cleanQ, baseRootFlat + cleanQ,
+      baseRootSharp + (cleanQ.startsWith('m') && !cleanQ.startsWith('maj') ? 'm' : ''),
+      baseRootFlat + (cleanQ.startsWith('m') && !cleanQ.startsWith('maj') ? 'm' : '')
+    ];
+    for (const c of candidates) {
+      if (OPEN_GUITAR_DB[c]) return OPEN_GUITAR_DB[c];
+    }
+    // 2. Algorithmic movable barre voicing (E-shape or A-shape, picking lower fret!)
+    const ql = cleanQ.toLowerCase();
+    const isMin = /^m(?!aj)/.test(ql);
+    const is7 = ql.includes('7') && !ql.includes('maj7');
+    const isMaj7 = ql.includes('maj7');
+    const isSus4 = ql.includes('sus4');
+    const fretE = (info.rootSemi - 4 + 12) % 12 || 12;
+    const fretA = (info.rootSemi - 9 + 12) % 12 || 12;
+    if (fretE <= fretA && fretE <= 9) {
+      const f = fretE;
+      if (isMin && is7) return [f, f+2, f, f, f, f];
+      if (isMin) return [f, f+2, f+2, f, f, f];
+      if (is7) return [f, f+2, f, f+1, f, f];
+      if (isSus4) return [f, f+2, f+2, f+2, f, f];
+      return [f, f+2, f+2, f+1, f, f];
+    } else {
+      const f = fretA <= 9 ? fretA : fretE;
+      if (isMin && is7) return [-1, f, f+2, f, f+1, f];
+      if (isMin) return [-1, f, f+2, f+2, f+1, f];
+      if (isMaj7) return [-1, f, f+2, f+1, f+2, f];
+      if (is7) return [-1, f, f+2, f, f+2, f];
+      if (isSus4) return [-1, f, f+2, f+2, f+3, f];
+      return [-1, f, f+2, f+2, f+2, f];
+    }
+  }
+
+  function renderGuitarSvg(info) {
+    const frets = getGuitarVoicing(info);
+    const played = frets.filter(f => f > 0);
+    const minF = played.length ? Math.min(...played) : 1;
+    const maxF = played.length ? Math.max(...played) : 4;
+    const baseFret = maxF > 4 ? minF : 1;
+
+    const padL = 26, padT = 22, strGap = 20, fretGap = 22;
+    const w = padL + 5 * strGap + 18;
+    const h = padT + 4 * fretGap + 16;
+    let svg = '';
+
+    // Nut or base fret label
+    if (baseFret === 1) {
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL + 5*strGap}" y2="${padT}" stroke="currentColor" stroke-width="4"/>`;
+    } else {
+      svg += `<text x="${padL - 8}" y="${padT + fretGap*0.7}" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent)" font-family="monospace">${baseFret}fr</text>`;
+    }
+
+    // Horizontal fret lines
+    for (let r = 0; r <= 4; r++) {
+      const y = padT + r * fretGap;
+      svg += `<line x1="${padL}" y1="${y}" x2="${padL + 5*strGap}" y2="${y}" stroke="var(--border)" stroke-width="1.4"/>`;
+    }
+    // Vertical string lines
+    for (let s = 0; s < 6; s++) {
+      const x = padL + s * strGap;
+      svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + 4*fretGap}" stroke="var(--text-muted)" stroke-width="${s < 3 ? 1.5 : 1.1}"/>`;
+      const f = frets[s];
+      if (f === -1) {
+        svg += `<text x="${x}" y="${padT - 7}" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-weight="700">×</text>`;
+      } else if (f === 0) {
+        svg += `<circle cx="${x}" cy="${padT - 10}" r="4" fill="none" stroke="var(--sage)" stroke-width="1.6"/>`;
+      } else {
+        const rel = f - baseFret + 1;
+        if (rel >= 1 && rel <= 4) {
+          const cy = padT + (rel - 0.5) * fretGap;
+          svg += `<circle cx="${x}" cy="${cy}" r="6.5" fill="var(--accent)"/>`;
+        }
+      }
+    }
+    const strNames = ['E','A','D','G','B','e'];
+    for (let s = 0; s < 6; s++) {
+      svg += `<text x="${padL + s*strGap}" y="${h - 2}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="monospace">${strNames[s]}</text>`;
+    }
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:170px; height:auto;">${svg}</svg>`;
+  }
+
   /* =========================================================
      2. STATE & PERSISTENCE
      ========================================================= */
@@ -1926,7 +2436,12 @@ body.fit-mode .mobile-menu-btn {
     }
     const songs = Array.from(songMap.values());
     const setlists = (saved && Array.isArray(saved.setlists)) ? saved.setlists : seed.setlists;
-    return { songs, setlists, editedMap: new Map((saved && saved.editedSongs || []).map(x => [x.c, x])) };
+    for (const s of songs) {
+      s._norm = normalizeSearchText([s.c, s.t, s.a || '', s.k ? 'key ' + s.k : '', s.cp || ''].join(' '));
+    }
+    const favs = new Set((saved && Array.isArray(saved.favs)) ? saved.favs : []);
+    const recents = (saved && Array.isArray(saved.recents)) ? saved.recents : [];
+    return { songs, setlists, favs, recents, editedMap: new Map((saved && saved.editedSongs || []).map(x => [x.c, x])) };
   }
 
   const dataStore = initData();
@@ -1948,6 +2463,14 @@ body.fit-mode .mobile-menu-btn {
       ? localStorage.getItem('cog_fit_mode') === '1'
       : (window.innerWidth <= 640),
     fitToolsOpen: false,
+    quickFilter: 'all', // all | fav | recent
+    zenMode: false,
+    wakeLockEnabled: localStorage.getItem('cog_wakelock') !== '0',
+    metroRunning: false,
+    metroSound: false,
+    metroBpm: 72,
+    metroBeats: 4,
+    metroStep: 0,
     theme: localStorage.getItem('cog_theme') || 'light',
     autoScrollActive: false,
     autoScrollPaused: false,
@@ -1961,7 +2484,9 @@ body.fit-mode .mobile-menu-btn {
     try {
       const payload = {
         editedSongs: Array.from(dataStore.editedMap.values()),
-        setlists: dataStore.setlists
+        setlists: dataStore.setlists,
+        favs: Array.from(dataStore.favs),
+        recents: dataStore.recents
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (e) {}
@@ -1997,6 +2522,8 @@ body.fit-mode .mobile-menu-btn {
       `${dataStore.songs.length.toLocaleString()} 首詩歌 · ${interactiveCount} 互動譜` + (lyricsCount ? ` · ${lyricsCount} 純歌詞` : '');
     const tabBtn = document.querySelector('.nav-tab[data-tab="interactive"]');
     if (tabBtn) tabBtn.textContent = `互動譜 (${interactiveCount})`;
+    const favBadge = document.getElementById('favCountBadge');
+    if (favBadge) favBadge.textContent = dataStore.favs.size ? `(${dataStore.favs.size})` : '';
   }
 
   function renderCategoryStrip() {
@@ -2007,17 +2534,20 @@ body.fit-mode .mobile-menu-btn {
   }
 
   function getFilteredSongs() {
-    const q = state.search.trim().toLowerCase();
-    return dataStore.songs.filter(s => {
+    const q = normalizeSearchText(state.search.trim());
+    let list = dataStore.songs;
+    if (state.quickFilter === 'recent') {
+      const recentObjs = dataStore.recents.map(c => getSong(c)).filter(Boolean);
+      list = recentObjs;
+    } else if (state.quickFilter === 'fav') {
+      list = list.filter(s => dataStore.favs.has(s.c));
+    }
+    return list.filter(s => {
       if (state.tab === 'interactive' && !(s.cp && s.cp.trim() && !s.lo)) return false;
       if (state.category !== '全部' && s.g !== state.category) return false;
       if (!q) return true;
-      if (s.c.toLowerCase().includes(q)) return true;
-      if (s.t.toLowerCase().includes(q)) return true;
-      if (s.a && s.a.toLowerCase().includes(q)) return true;
-      if (s.k && ('key ' + s.k).toLowerCase().includes(q)) return true;
-      if (s.cp && s.cp.toLowerCase().includes(q)) return true;
-      return false;
+      if (!s._norm) s._norm = normalizeSearchText([s.c, s.t, s.a || '', s.k ? 'key ' + s.k : '', s.cp || ''].join(' '));
+      return s._norm.includes(q);
     });
   }
 
@@ -2076,6 +2606,7 @@ body.fit-mode .mobile-menu-btn {
               <span>${s.f ? s.f.length : 0} 份原檔</span>
             </div>
           </div>
+          <button class="star-btn ${dataStore.favs.has(s.c) ? 'starred' : ''}" data-star-code="${escapeHtml(s.c)}" title="收藏詩歌">${dataStore.favs.has(s.c) ? '★' : '☆'}</button>
           <button class="song-quick-add" data-add-code="${escapeHtml(s.c)}" title="加入主日歌單">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
@@ -2108,6 +2639,8 @@ body.fit-mode .mobile-menu-btn {
               ${hasCp ? `<span style="width:6px; height:6px; border-radius:50%; background:var(--sage); flex-shrink:0;" title="互動轉調譜"></span>` : ''}
             </div>
             <div class="setlist-row-actions">
+              <button class="sl-move-btn" data-sl-move="${escapeHtml(sl.id)}" data-sl-idx="${idx}" data-dir="-1" title="上移" ${idx === 0 ? 'disabled style="opacity:0.25;"' : ''}>↑</button>
+              <button class="sl-move-btn" data-sl-move="${escapeHtml(sl.id)}" data-sl-idx="${idx}" data-dir="1" title="下移" ${idx === sl.items.length - 1 ? 'disabled style="opacity:0.25;"' : ''}>↓</button>
               ${hasCp ? `<select class="setlist-key-select" data-sl-key="${escapeHtml(sl.id)}" data-sl-idx="${idx}" title="設定當日唱的 Key">
                 ${ALL_KEYS.map(k => `<option value="${k}" ${k === curKey ? 'selected' : ''}>${k}</option>`).join('')}
               </select>` : ''}
@@ -2121,7 +2654,11 @@ body.fit-mode .mobile-menu-btn {
         <div class="setlist-card">
           <div class="setlist-card-head">
             <div class="setlist-card-title">${escapeHtml(sl.name)}</div>
-            <button class="mini-link-btn" data-sl-delete="${escapeHtml(sl.id)}" style="color:var(--text-muted);">刪除</button>
+            <div class="sl-head-actions">
+              <button class="mini-link-btn" data-sl-share="${escapeHtml(sl.id)}" title="複製分享連結，隊員點開自動載入歌單與調性">🔗 分享</button>
+              <button class="mini-link-btn" data-sl-print="${escapeHtml(sl.id)}" title="一次分頁列印整份主日歌單">🖨️ 列印</button>
+              <button class="mini-link-btn" data-sl-delete="${escapeHtml(sl.id)}" style="color:var(--text-muted);">刪除</button>
+            </div>
           </div>
           <div>${rows || '<div style="font-size:12px;color:var(--text-muted);padding:4px 0;">尚未加入詩歌，可在詩歌列表按「+」加入。</div>'}</div>
         </div>
@@ -2179,6 +2716,18 @@ body.fit-mode .mobile-menu-btn {
     topCode.textContent = song.c;
     topTitle.textContent = song.t;
     topSub.textContent = [song.g, song.a, song.ts ? `${song.ts} 拍` : '', song.bpm ? `BPM ${song.bpm}` : ''].filter(Boolean).join(' · ');
+    const starBtn = document.getElementById('btnStarSong');
+    if (starBtn) {
+      const starred = dataStore.favs.has(song.c);
+      starBtn.classList.toggle('starred', starred);
+      starBtn.textContent = starred ? '★' : '☆';
+    }
+    // Sync metronome default BPM/beats to current song (when not currently running)
+    if (!state.metroRunning) {
+      const parsedBpm = parseInt(song.bpm, 10);
+      state.metroBpm = (parsedBpm >= 40 && parsedBpm <= 200) ? parsedBpm : 72;
+      state.metroBeats = (song.ts && song.ts.startsWith('3')) ? 3 : ((song.ts && song.ts.startsWith('6')) ? 6 : 4);
+    }
 
     if (!hasCp) {
       ribbon.style.display = 'none';
@@ -2286,7 +2835,7 @@ body.fit-mode .mobile-menu-btn {
                 : `Key ${escapeHtml(targetKey)}${state.transpose !== 0 ? ` (原調 ${escapeHtml(origKey)})` : ' (原調)'}`}
             </span>
             ${song.ts ? `<span class="meta-chip">${escapeHtml(song.ts)}</span>` : ''}
-            ${song.bpm ? `<span class="meta-chip">♩= ${escapeHtml(song.bpm)}</span>` : ''}
+            ${song.bpm ? `<button class="meta-chip" id="btnSheetBpm" style="cursor:pointer;" title="點擊啟動節拍器">♩= ${escapeHtml(song.bpm)}</button>` : ''}
           </div>
         </div>
 
@@ -2297,7 +2846,7 @@ body.fit-mode .mobile-menu-btn {
         ${state.displayMode !== 'lyrics' && transposedChords.length ? `
           <div class="chord-summary-box">
             <span class="chord-summary-label">本曲使用和弦 (${transposedChords.length})：</span>
-            ${transposedChords.map(c => `<span class="cp-chord">${escapeHtml(c)}</span>`).join('')}
+            ${transposedChords.map(c => `<span class="cp-chord" data-chord="${escapeHtml(c)}">${escapeHtml(c)}</span>`).join('')}
           </div>
         ` : ''}
 
@@ -2469,8 +3018,8 @@ body.fit-mode .mobile-menu-btn {
               const tChord = transposeChord(cm[1], semitones, useFlat);
               const nChord = chordToNashville(tChord, keyForNashville);
               if (displayMode === 'nashville') return `<span class="cp-nash">${escapeHtml(nChord)}</span>`;
-              if (displayMode === 'both') return `<span class="cp-chord">${escapeHtml(tChord)}</span><span class="cp-nash">${escapeHtml(nChord)}</span>`;
-              return `<span class="cp-chord">${escapeHtml(tChord)}</span>`;
+              if (displayMode === 'both') return `<span class="cp-chord" data-chord="${escapeHtml(tChord)}">${escapeHtml(tChord)}</span><span class="cp-nash">${escapeHtml(nChord)}</span>`;
+              return `<span class="cp-chord" data-chord="${escapeHtml(tChord)}">${escapeHtml(tChord)}</span>`;
             }
             return `<span style="font-size:13px; color:var(--text-muted);">${escapeHtml(p)}</span>`;
           }).join('');
@@ -2486,9 +3035,9 @@ body.fit-mode .mobile-menu-btn {
               if (displayMode === 'nashville') {
                 chordRow = `<span class="cp-chord-row"><span class="cp-nash">${escapeHtml(nChord)}</span></span>`;
               } else if (displayMode === 'both') {
-                chordRow = `<span class="cp-chord-row"><span class="cp-chord">${escapeHtml(tChord)}</span><span class="cp-nash">${escapeHtml(nChord)}</span></span>`;
+                chordRow = `<span class="cp-chord-row"><span class="cp-chord" data-chord="${escapeHtml(tChord)}">${escapeHtml(tChord)}</span><span class="cp-nash">${escapeHtml(nChord)}</span></span>`;
               } else {
-                chordRow = `<span class="cp-chord-row"><span class="cp-chord">${escapeHtml(tChord)}</span></span>`;
+                chordRow = `<span class="cp-chord-row"><span class="cp-chord" data-chord="${escapeHtml(tChord)}">${escapeHtml(tChord)}</span></span>`;
               }
             } else {
               chordRow = `<span class="cp-chord-row"></span>`;
@@ -2668,6 +3217,9 @@ body.fit-mode .mobile-menu-btn {
   function selectSong(code, setlistId = null, targetKeyOverride = null) {
     const song = getSong(code);
     if (!song) return;
+    // Update recent history (top 25)
+    dataStore.recents = [code, ...dataStore.recents.filter(c => c !== code)].slice(0, 25);
+    persistUserChanges();
     state.selectedCode = code;
     state.activeSetlistId = setlistId;
     state.capoFret = 0;
@@ -2785,6 +3337,7 @@ body.fit-mode .mobile-menu-btn {
     } else {
       dataStore.songs.unshift(updated);
     }
+    updated._norm = normalizeSearchText([updated.c, updated.t, updated.a || '', updated.k ? 'key ' + updated.k : '', updated.cp || ''].join(' '));
     dataStore.editedMap.set(code, updated);
     persistUserChanges();
     document.getElementById('editorModal').classList.remove('open');
@@ -2926,6 +3479,254 @@ body.fit-mode .mobile-menu-btn {
     showToast('已匯出最新單一離線 HTML，可直接分享給敬拜隊！');
   }
 
+
+  /* =========================================================
+     9B. WAKE LOCK (防休眠), METRONOME, CHORD POPOVER, SHARE & PRINT SETLIST
+     ========================================================= */
+  let wakeLockSentinel = null;
+
+  async function syncWakeLock() {
+    const btn = document.getElementById('btnWakeLock');
+    if (btn) {
+      btn.classList.toggle('btn-fit-active', state.wakeLockEnabled);
+      btn.textContent = state.wakeLockEnabled ? '☀ 防休眠開' : '☀ 防休眠';
+    }
+    if (!('wakeLock' in navigator)) return;
+    try {
+      if (state.wakeLockEnabled) {
+        if (!wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+        }
+      } else if (wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.wakeLockEnabled) {
+      syncWakeLock();
+  window.addEventListener('hashchange', () => importSetlistFromHash());
+    }
+  });
+
+  // --- Visual + Optional Audio Metronome ---
+  let metroTimer = null;
+  let audioCtx = null;
+  let tapTimes = [];
+
+  function playClick(isStrong) {
+    if (!state.metroSound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.value = isStrong ? 1050 : 720;
+      gain.gain.setValueAtTime(isStrong ? 0.25 : 0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    } catch (e) {}
+  }
+
+  function renderMetroDots() {
+    const wrap = document.getElementById('metroDots');
+    if (!wrap) return;
+    wrap.innerHTML = Array.from({ length: state.metroBeats }, (_, i) =>
+      `<span class="metro-dot" data-mbeat="${i}"></span>`
+    ).join('');
+    document.getElementById('metroBpmVal').textContent = `${state.metroBpm} BPM`;
+    document.getElementById('btnMetroSound').textContent = state.metroSound ? '🔊 聲音' : '🔇 靜音';
+  }
+
+  function tickMetronome() {
+    const idx = state.metroStep % state.metroBeats;
+    const isStrong = idx === 0;
+    const bar = document.getElementById('metroPulseBar');
+    bar.className = 'metro-pulse-bar ' + (isStrong ? 'beat-strong' : 'beat-weak');
+    document.querySelectorAll('#metroDots .metro-dot').forEach((d, i) => {
+      d.className = 'metro-dot' + (i === idx ? (isStrong ? ' active-strong' : ' active-weak') : '');
+    });
+    playClick(isStrong);
+    clearTimeout(tickMetronome._off);
+    tickMetronome._off = setTimeout(() => {
+      bar.className = 'metro-pulse-bar beat-off';
+    }, Math.min(130, 30000 / state.metroBpm));
+    state.metroStep++;
+  }
+
+  function startMetronome() {
+    stopMetronome(false);
+    state.metroRunning = true;
+    state.metroStep = 0;
+    document.getElementById('metroPill').classList.add('visible');
+    document.getElementById('btnMetroToggle').textContent = '暫停';
+    document.getElementById('btnMetronome').classList.add('btn-fit-active');
+    renderMetroDots();
+    tickMetronome();
+    metroTimer = setInterval(tickMetronome, Math.round(60000 / state.metroBpm));
+  }
+
+  function stopMetronome(hidePill = true) {
+    state.metroRunning = false;
+    clearInterval(metroTimer);
+    metroTimer = null;
+    document.getElementById('metroPulseBar').className = 'metro-pulse-bar beat-off';
+    document.getElementById('btnMetroToggle').textContent = '開始';
+    document.getElementById('btnMetronome').classList.remove('btn-fit-active');
+    if (hidePill) document.getElementById('metroPill').classList.remove('visible');
+  }
+
+  // --- Chord Diagram Popover ---
+  function openChordModal(chordStr) {
+    const info = parseChordIntervals(chordStr);
+    if (!info) return;
+    const noteNames = info.notes.map(n => SHARP_NOTES[n]).join(' · ');
+    const bassText = info.bassSemi !== null ? ` ｜ 低音 Bass: ${SHARP_NOTES[info.bassSemi]}` : '';
+    document.getElementById('chordModalTitle').textContent = info.name;
+    document.getElementById('chordModalNotes').textContent = `組成音：${noteNames}${bassText}`;
+    document.getElementById('chordModalBody').innerHTML = `
+      <div class="chord-diagram-grid">
+        <div class="diagram-card">
+          <h4>🎹 鋼琴按鍵參考（綠＝低音 / 橘＝和弦音）</h4>
+          ${renderPianoSvg(info)}
+        </div>
+        <div class="diagram-card">
+          <h4>🎸 結他指法參考</h4>
+          ${renderGuitarSvg(info)}
+        </div>
+      </div>
+    `;
+    document.getElementById('chordModal').classList.add('open');
+  }
+
+  // --- Shareable Sunday Setlist URL (#sl=...) ---
+  function shareSetlist(slId) {
+    const sl = dataStore.setlists.find(x => x.id === slId);
+    if (!sl || !sl.items.length) { showToast('歌單內尚無詩歌'); return; }
+    const spec = sl.items.map(it => it.targetKey ? `${it.code}@${it.targetKey}` : it.code).join(',');
+    const hash = '#sl=' + encodeURIComponent(sl.name) + '|' + encodeURIComponent(spec);
+    const shareUrl = location.origin + location.pathname + hash;
+
+    if (navigator.share && window.innerWidth <= 900) {
+      navigator.share({ title: `COG 敬拜歌單：${sl.name}`, text: `${sl.name}（共 ${sl.items.length} 首）`, url: shareUrl }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast(`已複製「${sl.name}」分享連結，可貼到 WhatsApp！`);
+      }).catch(() => prompt('請複製以下歌單分享連結：', shareUrl));
+    } else {
+      prompt('請複製以下歌單分享連結：', shareUrl);
+    }
+  }
+
+  function importSetlistFromHash() {
+    const h = location.hash || '';
+    if (!h.startsWith('#sl=')) return false;
+    try {
+      const raw = h.slice(4);
+      const pipeIdx = raw.indexOf('|');
+      if (pipeIdx === -1) return false;
+      const name = decodeURIComponent(raw.slice(0, pipeIdx)).trim() || '分享的主日歌單';
+      const spec = decodeURIComponent(raw.slice(pipeIdx + 1));
+      const items = spec.split(',').map(part => {
+        const [c, k] = part.split('@');
+        const code = (c || '').trim().toUpperCase();
+        return code && getSong(code) ? { code, targetKey: (k || '').trim() } : null;
+      }).filter(Boolean);
+      if (!items.length) return false;
+
+      const slId = 'shared-' + name;
+      let existing = dataStore.setlists.find(x => x.id === slId || x.name === name);
+      if (existing) {
+        existing.items = items;
+      } else {
+        existing = { id: slId, name, date: new Date().toISOString().slice(0, 10), items };
+        dataStore.setlists.unshift(existing);
+      }
+      persistUserChanges();
+      state.tab = 'setlists';
+      selectSong(items[0].code, existing.id, items[0].targetKey || null);
+      showToast(`已載入分享歌單「${name}」（共 ${items.length} 首）`);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // --- Multi-Page Print Full Setlist ---
+  function printFullSetlist(slId) {
+    const sl = dataStore.setlists.find(x => x.id === slId);
+    if (!sl || !sl.items.length) { showToast('歌單內尚無詩歌'); return; }
+    const container = document.getElementById('printSetlistContainer');
+    container.innerHTML = sl.items.map((item, idx) => {
+      const song = getSong(item.code);
+      if (!song) return '';
+      const origKey = song.k || 'C';
+      const targetKey = item.targetKey || origKey;
+      const origSemi = noteToSemi(origKey) ?? 0;
+      const tgtSemi = noteToSemi(targetKey) ?? origSemi;
+      let shift = ((tgtSemi - origSemi) % 12 + 12) % 12;
+      if (shift > 6) shift -= 12;
+      const useFlat = shouldUseFlat(targetKey, 'auto');
+      const bodyHtml = song.cp
+        ? renderChordProHtml(song.cp, song.lo ? 0 : shift, useFlat, targetKey, song.lo ? 'lyrics' : state.displayMode)
+        : '<p>（尚無互動和弦譜）</p>';
+      return `
+        <div class="print-setlist-page">
+          <div class="sheet-header-block">
+            <div>
+              <div style="font-size:11px; color:#555; margin-bottom:2px;">${escapeHtml(sl.name)} · 第 ${idx + 1}/${sl.items.length} 首 · ${escapeHtml(song.c)}</div>
+              <h2 class="sheet-song-title">${escapeHtml(song.t)}</h2>
+              ${song.a ? `<p class="sheet-song-author">${escapeHtml(song.a)}</p>` : ''}
+            </div>
+            <div class="sheet-badges">
+              ${!song.lo ? `<span class="meta-chip key-chip">Key ${escapeHtml(targetKey)}${shift !== 0 ? ` (原調 ${escapeHtml(origKey)})` : ''}</span>` : '<span class="meta-chip">純歌詞</span>'}
+              ${song.ts ? `<span class="meta-chip">${escapeHtml(song.ts)}</span>` : ''}
+              ${song.bpm ? `<span class="meta-chip">♩= ${escapeHtml(song.bpm)}</span>` : ''}
+            </div>
+          </div>
+          <div>${bodyHtml}</div>
+        </div>
+      `;
+    }).join('');
+    document.body.classList.add('printing-setlist');
+    const cleanup = () => {
+      document.body.classList.remove('printing-setlist');
+      container.innerHTML = '';
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    setTimeout(() => window.print(), 60);
+  }
+
+  function toggleZenMode(forceVal) {
+    state.zenMode = typeof forceVal === 'boolean' ? forceVal : !state.zenMode;
+    document.body.classList.toggle('zen-mode', state.zenMode);
+    if (state.fitMode) requestAnimationFrame(() => fitSongToViewport());
+  }
+
+  function toggleFavorite(code) {
+    if (!code) return;
+    if (dataStore.favs.has(code)) {
+      dataStore.favs.delete(code);
+      showToast('已取消收藏');
+    } else {
+      dataStore.favs.add(code);
+      showToast('已加入 ⭐ 收藏');
+    }
+    persistUserChanges();
+    updateBrandStats();
+    renderSidebar();
+    if (state.selectedCode === code) renderMainStage();
+  }
+
   /* =========================================================
      10. EVENT BINDING & BOOT
      ========================================================= */
@@ -2963,8 +3764,53 @@ body.fit-mode .mobile-menu-btn {
       searchInput.focus();
     };
 
+    // Quick Filter chips (全部 / ⭐ 收藏 / 🕘 最近)
+    document.getElementById('quickFilterRow').onclick = e => {
+      const b = e.target.closest('.qf-chip');
+      if (!b) return;
+      state.quickFilter = b.dataset.qf;
+      state.listLimit = 120;
+      document.querySelectorAll('#quickFilterRow .qf-chip').forEach(x => x.classList.toggle('active', x.dataset.qf === state.quickFilter));
+      renderSidebar();
+    };
+
     // Sidebar list delegation
     document.getElementById('sidebarList').onclick = e => {
+      const starEl = e.target.closest('[data-star-code]');
+      if (starEl) {
+        e.stopPropagation();
+        toggleFavorite(starEl.dataset.starCode);
+        return;
+      }
+      const shareBtn = e.target.closest('[data-sl-share]');
+      if (shareBtn) {
+        e.stopPropagation();
+        shareSetlist(shareBtn.dataset.slShare);
+        return;
+      }
+      const printSlBtn = e.target.closest('[data-sl-print]');
+      if (printSlBtn) {
+        e.stopPropagation();
+        printFullSetlist(printSlBtn.dataset.slPrint);
+        return;
+      }
+      const moveBtn = e.target.closest('[data-sl-move]');
+      if (moveBtn) {
+        e.stopPropagation();
+        const sl = dataStore.setlists.find(x => x.id === moveBtn.dataset.slMove);
+        const idx = Number(moveBtn.dataset.slIdx);
+        const dir = Number(moveBtn.dataset.dir);
+        const target = idx + dir;
+        if (sl && target >= 0 && target < sl.items.length) {
+          const tmp = sl.items[idx];
+          sl.items[idx] = sl.items[target];
+          sl.items[target] = tmp;
+          persistUserChanges();
+          renderSidebar();
+          if (state.activeSetlistId === sl.id) renderMainStage();
+        }
+        return;
+      }
       const addBtn = e.target.closest('[data-add-code]');
       if (addBtn) {
         e.stopPropagation();
@@ -3040,13 +3886,105 @@ body.fit-mode .mobile-menu-btn {
       }
     };
 
-    // Setlist prev/next delegation inside stage
-    document.getElementById('stageScroll').onclick = e => {
+    // Stage delegation: setlist nav, chord diagram modal, BPM click, and tap-for-Zen-mode
+    const stageEl = document.getElementById('stageScroll');
+    stageEl.onclick = e => {
+      const chordEl = e.target.closest('.cp-chord[data-chord]');
+      if (chordEl) {
+        e.stopPropagation();
+        openChordModal(chordEl.dataset.chord);
+        return;
+      }
+      const bpmBtn = e.target.closest('#btnSheetBpm');
+      if (bpmBtn) {
+        e.stopPropagation();
+        if (state.metroRunning) stopMetronome(true);
+        else startMetronome();
+        return;
+      }
       const navBtn = e.target.closest('[data-nav-sl]');
       if (navBtn) {
         const sl = dataStore.setlists.find(x => x.id === navBtn.dataset.navSl);
         const it = sl && sl.items.find(x => x.code === navBtn.dataset.navCode);
         selectSong(navBtn.dataset.navCode, navBtn.dataset.navSl, it ? it.targetKey : null);
+        return;
+      }
+      // Tap empty sheet area in Fit Mode toggles Zen Fullscreen Stage Mode
+      if (state.fitMode && state.tab !== 'tool' && !e.target.closest('button, a, input, select, textarea')) {
+        toggleZenMode();
+      }
+    };
+
+    // Touch Swipe Left / Right inside Setlist to switch songs effortlessly on iPhone/iPad
+    let touchStartX = 0, touchStartY = 0;
+    stageEl.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      if (!state.activeSetlistId || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        const sl = dataStore.setlists.find(x => x.id === state.activeSetlistId);
+        if (!sl) return;
+        const idx = sl.items.findIndex(it => it.code === state.selectedCode);
+        if (idx === -1) return;
+        const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+        if (nextIdx >= 0 && nextIdx < sl.items.length) {
+          const tgt = sl.items[nextIdx];
+          selectSong(tgt.code, sl.id, tgt.targetKey || null);
+          const sObj = getSong(tgt.code);
+          showToast(`${dx < 0 ? '下一首' : '上一首'}：${sObj ? sObj.t : tgt.code}`);
+        }
+      }
+    }, { passive: true });
+
+    // Star song, Wake Lock, Metronome, Chord Modal, Zen Exit buttons
+    document.getElementById('btnStarSong').onclick = () => toggleFavorite(state.selectedCode);
+    document.getElementById('btnZenExit').onclick = () => toggleZenMode(false);
+    document.getElementById('btnCloseChordModal').onclick = () => document.getElementById('chordModal').classList.remove('open');
+    document.getElementById('chordModal').onclick = e => {
+      if (e.target.id === 'chordModal') e.target.classList.remove('open');
+    };
+    document.getElementById('btnWakeLock').onclick = () => {
+      state.wakeLockEnabled = !state.wakeLockEnabled;
+      localStorage.setItem('cog_wakelock', state.wakeLockEnabled ? '1' : '0');
+      syncWakeLock();
+      showToast(state.wakeLockEnabled ? '已開啟螢幕防休眠（看譜不鎖屏）' : '已關閉螢幕防休眠');
+    };
+    document.getElementById('btnMetronome').onclick = () => {
+      if (state.metroRunning) stopMetronome(true);
+      else startMetronome();
+    };
+    document.getElementById('btnMetroToggle').onclick = () => {
+      if (state.metroRunning) stopMetronome(false);
+      else startMetronome();
+    };
+    document.getElementById('btnMetroClose').onclick = () => stopMetronome(true);
+    document.getElementById('btnMetroDown').onclick = () => {
+      state.metroBpm = Math.max(40, state.metroBpm - 2);
+      if (state.metroRunning) startMetronome(); else renderMetroDots();
+    };
+    document.getElementById('btnMetroUp').onclick = () => {
+      state.metroBpm = Math.min(200, state.metroBpm + 2);
+      if (state.metroRunning) startMetronome(); else renderMetroDots();
+    };
+    document.getElementById('btnMetroSound').onclick = () => {
+      state.metroSound = !state.metroSound;
+      renderMetroDots();
+    };
+    document.getElementById('btnMetroTap').onclick = () => {
+      const now = Date.now();
+      tapTimes = tapTimes.filter(t => now - t < 2500);
+      tapTimes.push(now);
+      if (tapTimes.length >= 2) {
+        const diffs = [];
+        for (let i = 1; i < tapTimes.length; i++) diffs.push(tapTimes[i] - tapTimes[i - 1]);
+        const avg = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+        state.metroBpm = Math.max(40, Math.min(200, Math.round(60000 / avg)));
+        if (state.metroRunning) startMetronome(); else renderMetroDots();
       }
     };
 
@@ -3220,9 +4158,12 @@ body.fit-mode .mobile-menu-btn {
   updateBrandStats();
   renderCategoryStrip();
   bindEvents();
-  renderSidebar();
-  renderMainStage();
+  if (!importSetlistFromHash()) {
+    renderSidebar();
+    renderMainStage();
+  }
   applyFitModeUI();
+  syncWakeLock();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
