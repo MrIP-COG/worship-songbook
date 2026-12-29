@@ -2567,23 +2567,151 @@
   }
 
   /* =========================================================
-     PRINT STYLES (Single Song & Multi-Page Full Setlist)
+     PRINT PREVIEW MODAL & UNIVERSAL A4 PRINT STYLES
      ========================================================= */
   #printSetlistContainer { display: none; }
+  .print-preview-wrap {
+    background: #E5E3DD;
+    padding: 16px;
+    border-radius: 10px;
+    max-height: 60dvh;
+    overflow-y: auto;
+  }
+  [data-theme="obsidian"] .print-preview-wrap { background: #1B1E26; }
+  .print-preview-sheet {
+    background: #FFFFFF;
+    color: #141413;
+    border-radius: 6px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    margin-bottom: 14px;
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #F4F3F0;
+    --text-primary: #141413;
+    --text-secondary: #4A4843;
+    --text-muted: #706D65;
+    --accent: #8A5C18;
+    --accent-soft: rgba(138, 92, 24, 0.09);
+    --accent-border: rgba(138, 92, 24, 0.28);
+    --jade: #165B4C;
+    --jade-soft: rgba(22, 91, 76, 0.09);
+    --border: rgba(20, 20, 19, 0.12);
+    --border-strong: rgba(20, 20, 19, 0.22);
+    --rail-neutral: rgba(20, 20, 19, 0.24);
+    --rail-pre: #6F7A8A;
+    --rail-chorus: #8A5C18;
+    --rail-chorus-bg: rgba(138, 92, 24, 0.03);
+    --rail-jade: #165B4C;
+    --lyric-size: 16px;
+    --chord-size: 12.5px;
+  }
+  .print-preview-sheet:last-child { margin-bottom: 0; }
+  .print-preview-sheet.compact { --lyric-size: 13.5px; --chord-size: 10.5px; }
+  .print-preview-sheet.compact .cp-section { margin-bottom: 12px; }
+  .print-preview-sheet.compact .cp-line { margin-bottom: 5px; }
+  .print-preview-sheet.two-col .print-sheet-body {
+    column-count: 2;
+    column-gap: 28px;
+  }
+  .print-sheet-head {
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #DDD;
+  }
+  .print-sheet-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: #666;
+    text-transform: uppercase;
+  }
+  .print-sheet-title {
+    margin: 4px 0 0;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+  }
+  .print-sheet-meta {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #555;
+  }
+  .print-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .print-pwa-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @page { size: A4; margin: 12mm 14mm; }
   @media print {
-    html, body { background: #FFF !important; color: #111 !important; height: auto !important; overflow: visible !important; }
-    .sidebar, .topbar, .mobile-flow-strip, .flow-bar, .drive-files-card, .setlist-nav-bar,
-    .pro-sheet, .sheet-backdrop, .floating-pill, .zen-exit-pill, .metro-pulse-bar, .toast, .modal-overlay {
+    :root, [data-theme="alabaster"], [data-theme="pure"], [data-theme="obsidian"] {
+      color-scheme: light !important;
+      --bg-canvas: #FFFFFF !important;
+      --bg-surface: #FFFFFF !important;
+      --bg-surface-2: #F4F3F0 !important;
+      --text-primary: #111111 !important;
+      --text-secondary: #333333 !important;
+      --text-muted: #555555 !important;
+      --accent: #8A5C18 !important;
+      --accent-soft: rgba(138, 92, 24, 0.08) !important;
+      --accent-border: rgba(138, 92, 24, 0.30) !important;
+      --jade: #165B4C !important;
+      --jade-soft: rgba(22, 91, 76, 0.08) !important;
+      --border: #DDDDDD !important;
+      --border-strong: #BBBBBB !important;
+      --rail-neutral: #999999 !important;
+      --rail-pre: #6F7A8A !important;
+      --rail-chorus: #8A5C18 !important;
+      --rail-chorus-bg: transparent !important;
+      --rail-jade: #165B4C !important;
+    }
+    html, body {
+      background: #FFFFFF !important;
+      color: #111111 !important;
+      height: auto !important;
+      width: auto !important;
+      overflow: visible !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .app-shell, .sidebar, .topbar, .mobile-flow-strip, .flow-bar, .drive-files-card,
+    .setlist-nav-bar, .pro-sheet, .sheet-backdrop, .floating-pill, .zen-exit-pill,
+    .metro-pulse-bar, .toast, .modal-overlay {
       display: none !important;
     }
-    .app-shell, .main-stage, .stage-scroll { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
-    .sheet-paper { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
-    .cp-chord { color: #8A5C18 !important; }
-    .cp-lyric { color: #111 !important; }
-    body.printing-setlist .app-shell { display: none !important; }
-    body.printing-setlist #printSetlistContainer { display: block !important; }
-    .print-setlist-page { page-break-after: always; padding: 12px 16px; }
-    .print-setlist-page:last-child { page-break-after: auto; }
+    #printSetlistContainer {
+      display: block !important;
+      position: static !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #printSetlistContainer .print-preview-sheet {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    #printSetlistContainer .print-preview-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    #printSetlistContainer .cp-chord { color: #8A5C18 !important; }
+    #printSetlistContainer .cp-lyric { color: #111111 !important; }
+    #printSetlistContainer .cp-nash { color: #165B4C !important; }
   }
 </style>
 </head>
@@ -2989,7 +3117,44 @@
   </div>
 </div>
 
-<!-- Multi-Page Print Full Setlist Container -->
+<!-- Print Preview & Universal A4 / iPhone Print Modal -->
+<div class="modal-overlay" id="printPreviewModal">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="printModalTitle">列印預覽（A4）</h3>
+      <button class="icon-btn" id="btnClosePrintModal">
+        <svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="print-toolbar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="gtool-seg" id="printColSeg">
+            <button data-pcol="1" class="active">單欄</button>
+            <button data-pcol="2">雙欄（省頁）</button>
+          </div>
+          <div class="gtool-seg" id="printSizeSeg">
+            <button data-psize="normal" class="active">標準字體</button>
+            <button data-psize="compact">緊湊（一頁）</button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn-luxury secondary" id="btnPrintNewTab" title="在獨立瀏覽器分頁開啟列印（iPhone 主畫面 App 推薦）">開新分頁列印</button>
+          <button class="btn-luxury primary" id="btnExecutePrint">
+            <svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            立即列印 / 儲存 PDF
+          </button>
+        </div>
+      </div>
+      <div class="print-preview-wrap" id="printPreviewWrap"></div>
+      <div class="print-pwa-hint">
+        提示：電腦與 Safari 點「立即列印 / 儲存 PDF」可直接呼叫系統列印；如使用 iPhone 主畫面 App 無法彈出 AirPrint，請點「開新分頁列印」或由 Safari 開啟即可列印／儲存為 PDF。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dedicated Print DOM Container (Used for BOTH Single Song & Multi-Page Setlist) -->
 <div id="printSetlistContainer"></div>
 
 <!-- Toast Notification -->
@@ -5882,43 +6047,187 @@
     } catch (e) { return false; }
   }
 
-  // --- Multi-Page Print Full Setlist ---
-  function printFullSetlist(slId) {
-    const sl = dataStore.setlists.find(x => x.id === slId);
-    if (!sl || !sl.items.length) { showToast('歌單內尚無詩歌'); return; }
-    const container = document.getElementById('printSetlistContainer');
-    container.innerHTML = sl.items.map((item, idx) => {
-      const song = getSong(item.code);
-      if (!song) return '';
-      const origKey = song.k || 'C';
-      const targetKey = item.targetKey || origKey;
-      const origSemi = noteToSemi(origKey) ?? 0;
-      const tgtSemi = noteToSemi(targetKey) ?? origSemi;
-      let shift = ((tgtSemi - origSemi) % 12 + 12) % 12;
-      if (shift > 6) shift -= 12;
-      const useFlat = shouldUseFlat(targetKey, 'auto');
-      const bodyHtml = song.cp
-        ? renderChordProHtml(parseChordPro(song.cp), song.lo ? 0 : shift, useFlat, targetKey, song.lo ? 'lyrics' : state.displayMode)
-        : '<p>（尚無互動和弦譜）</p>';
-      return `
-        <div class="print-setlist-page">
-          <div style="text-align:center; margin-bottom:18px; border-bottom:1px solid #ddd; padding-bottom:10px;">
-            <div style="font-size:11px; color:#666; font-family:monospace;">${escapeHtml(sl.name)} · ${idx + 1}/${sl.items.length} · ${escapeHtml(song.c)} ${!song.lo ? `· KEY ${escapeHtml(targetKey)}` : ''}</div>
-            <h2 style="margin:6px 0 0; font-family:serif; font-size:24px;">${escapeHtml(song.t)}</h2>
-          </div>
-          <div>${bodyHtml}</div>
+  // --- Unified A4 Print Engine (Single Song & Multi-Page Full Setlist + iPhone PWA Fallback) ---
+  const printState = { mode: 'song', slId: null, twoCol: false, compact: false };
+
+  function buildSongPrintPageHtml(song, opts = {}) {
+    const origKey = song.k || 'C';
+    const targetKey = opts.targetKey || origKey;
+    const capoFret = opts.capoFret || 0;
+    const origSemi = noteToSemi(origKey) ?? 0;
+    const tgtSemi = noteToSemi(targetKey) ?? origSemi;
+    let shift = ((tgtSemi - origSemi) % 12 + 12) % 12;
+    if (shift > 6) shift -= 12;
+    const totalShift = shift - capoFret;
+    const displayKey = capoFret > 0
+      ? semiToNote((tgtSemi - capoFret + 12) % 12, false)
+      : targetKey;
+    const useFlat = shouldUseFlat(displayKey, opts.accPref || 'auto');
+    const mode = song.lo ? 'lyrics' : (opts.displayMode || state.displayMode);
+    const bodyHtml = song.cp
+      ? renderChordProHtml(parseChordPro(song.cp), song.lo ? 0 : totalShift, useFlat, displayKey, mode)
+      : '<p style="text-align:center;color:#666;">（尚無互動和弦譜）</p>';
+
+    const keyLabel = song.lo
+      ? '純歌詞'
+      : (capoFret > 0
+          ? `KEY ${formatKeyDisplay(targetKey)} · CAPO ${capoFret} (彈 ${formatKeyDisplay(displayKey)})`
+          : `KEY ${formatKeyDisplay(targetKey)}${shift !== 0 ? ` (原調 ${formatKeyDisplay(origKey)})` : ''}`);
+    const kicker = opts.setlistHeader
+      ? `${opts.setlistHeader} · ${song.c}`
+      : `COG 敬拜隊詩歌本 · ${song.c}`;
+    const metaParts = [keyLabel, song.ts || '', song.bpm ? `♩ = ${song.bpm}` : '', song.a || ''].filter(Boolean);
+    const cls = `print-preview-sheet${printState.twoCol ? ' two-col' : ''}${printState.compact ? ' compact' : ''}`;
+
+    return `
+      <article class="${cls}">
+        <div class="print-sheet-head">
+          <div class="print-sheet-kicker">${escapeHtml(kicker)}</div>
+          <h2 class="print-sheet-title">${escapeHtml(song.t)}</h2>
+          <div class="print-sheet-meta">${escapeHtml(metaParts.join(' · '))}</div>
         </div>
-      `;
-    }).join('');
-    document.body.classList.add('printing-setlist');
-    const cleanup = () => {
-      document.body.classList.remove('printing-setlist');
-      container.innerHTML = '';
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup);
-    setTimeout(() => window.print(), 60);
+        <div class="print-sheet-body">${bodyHtml}</div>
+      </article>
+    `;
   }
+
+  function buildCurrentPrintPagesHtml() {
+    if (printState.mode === 'setlist') {
+      const sl = dataStore.setlists.find(x => x.id === printState.slId);
+      if (!sl || !sl.items.length) return '';
+      return sl.items.map((item, idx) => {
+        const song = getSong(item.code);
+        if (!song) return '';
+        return buildSongPrintPageHtml(song, {
+          targetKey: item.targetKey || song.k || 'C',
+          setlistHeader: `${sl.name} (${idx + 1}/${sl.items.length})`
+        });
+      }).join('');
+    }
+    const song = getSong(state.selectedCode);
+    if (!song) return '';
+    return buildSongPrintPageHtml(song, {
+      targetKey: getCurrentTargetKey(song),
+      capoFret: state.capoFret,
+      accPref: state.accidentalPref,
+      displayMode: state.displayMode
+    });
+  }
+
+  function syncPrintPreviewAndDom() {
+    const html = buildCurrentPrintPagesHtml();
+    const container = document.getElementById('printSetlistContainer');
+    const wrap = document.getElementById('printPreviewWrap');
+    if (container) container.innerHTML = html;
+    if (wrap) wrap.innerHTML = html || '<div style="padding:24px;text-align:center;color:#666;">沒有可列印的詩歌內容</div>';
+    document.querySelectorAll('#printColSeg button').forEach(b => b.classList.toggle('active', (b.dataset.pcol === '2') === printState.twoCol));
+    document.querySelectorAll('#printSizeSeg button').forEach(b => b.classList.toggle('active', (b.dataset.psize === 'compact') === printState.compact));
+  }
+
+  function openPrintModal(mode, slId = null) {
+    closeProSheet();
+    printState.mode = mode;
+    printState.slId = slId;
+    printState.twoCol = state.twoCol;
+    const titleEl = document.getElementById('printModalTitle');
+    if (mode === 'setlist') {
+      const sl = dataStore.setlists.find(x => x.id === slId);
+      if (!sl || !sl.items.length) { showToast('歌單內尚無詩歌'); return; }
+      titleEl.textContent = `列印整份歌單：${sl.name}（${sl.items.length} 首）`;
+    } else {
+      const song = getSong(state.selectedCode);
+      if (!song) { showToast('請先選擇一首詩歌'); return; }
+      titleEl.textContent = `列印歌譜：${song.t}`;
+    }
+    syncPrintPreviewAndDom();
+    document.getElementById('printPreviewModal').classList.add('open');
+  }
+
+  function openStandalonePrintTab() {
+    const pagesHtml = buildCurrentPrintPagesHtml();
+    if (!pagesHtml) { showToast('沒有可列印的內容'); return; }
+    const docTitle = document.getElementById('printModalTitle').textContent || 'COG 敬拜隊 詩歌本列印';
+    const chordStyle = state.chordStyle === 'pill' ? 'pill' : 'plain';
+    const standaloneHtml = `<!DOCTYPE html>
+<html lang="zh-Hant" data-chord-style="${chordStyle}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(docTitle)}</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 18px; background: #F2F0EB; color: #141413; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif; }
+  .bar { max-width: 820px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #141413; color: #FAF8F4; padding: 10px 16px; border-radius: 10px; }
+  .bar button { background: #E6B966; color: #141413; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .print-preview-sheet { max-width: 820px; margin: 0 auto 18px; background: #FFF; padding: 28px 34px; border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); --lyric-size: 16px; --chord-size: 12.5px; }
+  .print-preview-sheet.compact { --lyric-size: 13.5px; --chord-size: 10.5px; }
+  .print-preview-sheet.two-col .print-sheet-body { column-count: 2; column-gap: 28px; }
+  .print-sheet-head { text-align: center; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid #DDD; }
+  .print-sheet-kicker { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #666; letter-spacing: 0.08em; }
+  .print-sheet-title { margin: 4px 0 0; font-family: "Noto Serif TC", "Songti TC", Georgia, serif; font-size: 24px; }
+  .print-sheet-meta { margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #555; }
+  .cp-section { margin-bottom: 18px; padding-left: 12px; border-left: 2px solid #CCC; break-inside: avoid; }
+  .cp-section.sec-chorus { border-left-color: #8A5C18; }
+  .cp-section.sec-bridge, .cp-section.sec-coda { border-left-color: #165B4C; }
+  .cp-section-label { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700; color: #666; letter-spacing: 0.1em; margin-bottom: 6px; display: flex; gap: 6px; }
+  .cp-section.sec-chorus .cp-section-label { color: #8A5C18; }
+  .cp-line { display: flex; flex-wrap: wrap; align-items: flex-end; margin-bottom: 8px; line-height: 1.3; }
+  .cp-line.instrumental { gap: 8px; padding: 6px 10px; background: #F5F4F0; border-radius: 6px; margin-bottom: 10px; }
+  .cp-token { display: inline-flex; flex-direction: column; align-items: flex-start; margin-right: 1px; }
+  .cp-chord-row { min-height: calc(var(--chord-size) + 4px); display: inline-flex; align-items: center; gap: 4px; padding-right: 7px; }
+  .cp-chord { font-family: ui-monospace, Menlo, monospace; font-size: var(--chord-size); font-weight: 700; color: #8A5C18; }
+  html[data-chord-style="pill"] .cp-chord { background: rgba(138,92,24,0.1); border: 1px solid rgba(138,92,24,0.28); padding: 0 5px; border-radius: 4px; }
+  .cp-nash { font-family: ui-monospace, Menlo, monospace; font-size: calc(var(--chord-size) - 1px); font-weight: 700; color: #165B4C; background: rgba(22,91,76,0.1); padding: 0 4px; border-radius: 4px; }
+  .cp-lyric { font-size: var(--lyric-size); color: #111; white-space: pre-wrap; }
+  .cp-blank-gap { height: 8px; }
+  .print-preview-sheet.compact .cp-section { margin-bottom: 10px; }
+  .print-preview-sheet.compact .cp-line { margin-bottom: 4px; }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .bar { display: none !important; }
+    .print-preview-sheet { max-width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+    .print-preview-sheet:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span style="font-size:13px;font-weight:600;">${escapeHtml(docTitle)}</span>
+    <button onclick="window.print()">立即列印 / 儲存 PDF</button>
+  </div>
+  ${pagesHtml}
+</body>
+</html>`;
+    const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, '_blank');
+    if (!win) {
+      // Fallback: download clean printable HTML file if popup blocked
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${docTitle.replace(/[\\/:*?"<>|]/g, '_')}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('已下載獨立列印版 HTML，請用 Safari／瀏覽器開啟列印');
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function printFullSetlist(slId) {
+    openPrintModal('setlist', slId);
+  }
+
+  // Ensure direct Ctrl+P / Cmd+P also prints crisp white-paper A4 output!
+  window.addEventListener('beforeprint', () => {
+    const container = document.getElementById('printSetlistContainer');
+    if (container && !container.innerHTML.trim() && state.view === 'song') {
+      printState.mode = 'song';
+      printState.twoCol = state.twoCol;
+      container.innerHTML = buildCurrentPrintPagesHtml();
+    }
+  });
 
   // --- Self-Export Standalone HTML ---
   function exportUpdatedHtml() {
@@ -6133,7 +6442,7 @@
     };
     document.getElementById('btnStarSong').onclick = () => toggleFavorite(state.selectedCode);
     document.getElementById('btnAddToSetlist').onclick = () => openAddToSetlistModal(state.selectedCode);
-    document.getElementById('btnPrint').onclick = () => window.print();
+    document.getElementById('btnPrint').onclick = () => openPrintModal('song');
     document.getElementById('btnCycleTheme').onclick = cycleTheme;
     document.getElementById('btnCycleThemeHome').onclick = cycleTheme;
     document.getElementById('btnTopHomeSearch').onclick = () => {
@@ -6204,7 +6513,28 @@
     document.getElementById('btnStarSongSheet').onclick = () => toggleFavorite(state.selectedCode);
     document.getElementById('btnEditSong').onclick = () => openEditorModal(getSong(state.selectedCode));
     document.getElementById('btnAddSetlistSheet').onclick = () => openAddToSetlistModal(state.selectedCode);
-    document.getElementById('btnPrintSheet').onclick = () => { closeProSheet(); setTimeout(() => window.print(), 100); };
+    document.getElementById('btnPrintSheet').onclick = () => openPrintModal('song');
+
+    // Print Preview Modal events (synchronous window.print() preserves iOS Safari user gesture!)
+    document.getElementById('btnClosePrintModal').onclick = () => document.getElementById('printPreviewModal').classList.remove('open');
+    document.getElementById('printPreviewModal').onclick = e => { if (e.target.id === 'printPreviewModal') e.target.classList.remove('open'); };
+    document.getElementById('printColSeg').onclick = e => {
+      const b = e.target.closest('[data-pcol]');
+      if (!b) return;
+      printState.twoCol = b.dataset.pcol === '2';
+      syncPrintPreviewAndDom();
+    };
+    document.getElementById('printSizeSeg').onclick = e => {
+      const b = e.target.closest('[data-psize]');
+      if (!b) return;
+      printState.compact = b.dataset.psize === 'compact';
+      syncPrintPreviewAndDom();
+    };
+    document.getElementById('btnExecutePrint').onclick = () => {
+      syncPrintPreviewAndDom();
+      window.print();
+    };
+    document.getElementById('btnPrintNewTab').onclick = openStandalonePrintTab;
 
     document.getElementById('sheetThemePills').onclick = e => {
       const b = e.target.closest('[data-set-theme]');
