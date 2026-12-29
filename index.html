@@ -2183,20 +2183,44 @@
     gap: 8px;
   }
 
+  .chord-modal-box { max-width: 680px; }
+  .chord-capo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+  }
   .chord-diagram-grid {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
+    grid-template-columns: 1.05fr 1.15fr;
     gap: 14px;
+    align-items: start;
   }
   .diagram-card {
     background: var(--bg-surface-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: 13px;
+    padding: 14px 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
+  }
+  .diagram-card-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .diagram-card h4 {
     margin: 0;
@@ -2206,6 +2230,144 @@
     display: flex;
     align-items: center;
     gap: 6px;
+  }
+  .guitar-head-tools {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gtool-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    gap: 2px;
+  }
+  .gtool-seg button {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.14s;
+  }
+  .gtool-seg button.active {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  [data-theme="obsidian"] .gtool-seg button.active { background: rgba(255,255,255,0.12); }
+  .gstrum-btn {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.14s;
+  }
+  .gstrum-btn:hover { background: var(--accent); color: var(--ink-fill-text); }
+
+  .guitar-voicing-tabs {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+  .gvoicing-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.14s;
+  }
+  [data-theme="obsidian"] .gvoicing-chip { background: rgba(255,255,255,0.04); }
+  .gvoicing-chip:hover { border-color: var(--accent-border); color: var(--accent); }
+  .gvoicing-chip.active {
+    background: var(--ink-fill);
+    color: var(--ink-fill-text);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .guitar-voicing-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .guitar-nav-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .guitar-nav-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  [data-theme="obsidian"] .guitar-nav-btn { background: rgba(255,255,255,0.05); }
+  .guitar-nav-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+  .guitar-tip {
+    width: 100%;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.45;
+    min-height: 17px;
+  }
+  .gpin-btn {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.14s;
+  }
+  .gpin-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+  .gpin-btn.pinned { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+  .diagram-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
   }
 
   /* Editor & Quick Transposer Form Controls */
@@ -2737,13 +2899,14 @@
   </button>
 </div>
 
-<!-- Chord Diagram Modal (Offline Piano + Guitar SVG) -->
+<!-- Chord Diagram Modal (Offline Piano + Multi-Voicing Guitar SVG) -->
 <div class="modal-overlay" id="chordModal">
-  <div class="modal-box">
+  <div class="modal-box chord-modal-box">
     <div class="modal-head">
       <div>
         <h3 id="chordModalTitle" style="font-family:var(--font-mono); color:var(--accent);">D</h3>
         <div id="chordModalNotes" style="font-size:12px; color:var(--text-muted); margin-top:3px;"></div>
+        <div id="chordModalCapo"></div>
       </div>
       <button class="icon-btn" id="btnCloseChordModal">
         <svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -3185,89 +3348,561 @@
     return `<svg viewBox="0 0 ${totalW} ${wKeyH + 2}" width="100%" style="max-width:340px; height:auto;">${whites}${blacks}</svg>`;
   }
 
-  const OPEN_GUITAR_DB = {
-    'C': [-1,3,2,0,1,0], 'Cm': [-1,3,5,5,4,3], 'C7': [-1,3,2,3,1,0], 'Cmaj7': [-1,3,2,0,0,0], 'Cm7': [-1,3,5,3,4,3], 'Csus4': [-1,3,3,0,1,1], 'Cadd9': [-1,3,2,0,3,0],
-    'D': [-1,-1,0,2,3,2], 'Dm': [-1,-1,0,2,3,1], 'D7': [-1,-1,0,2,1,2], 'Dmaj7': [-1,-1,0,2,2,2], 'Dm7': [-1,-1,0,2,1,1], 'Dsus4': [-1,-1,0,2,3,3], 'Dsus2': [-1,-1,0,2,3,0], 'Dadd2': [-1,-1,0,2,3,0],
-    'E': [0,2,2,1,0,0], 'Em': [0,2,2,0,0,0], 'E7': [0,2,0,1,0,0], 'Emaj7': [0,2,1,1,0,0], 'Em7': [0,2,2,0,3,0], 'Esus4': [0,2,2,2,0,0],
-    'F': [1,3,3,2,1,1], 'Fm': [1,3,3,1,1,1], 'Fmaj7': [-1,-1,3,2,1,0], 'F7': [1,3,1,2,1,1], 'Fm7': [1,3,1,1,1,1],
-    'G': [3,2,0,0,0,3], 'Gm': [3,5,5,3,3,3], 'G7': [3,2,0,0,0,1], 'Gmaj7': [3,2,0,0,0,2], 'Gm7': [3,5,3,3,3,3], 'Gsus4': [3,3,0,0,1,3], 'Gsus2': [3,0,0,0,3,3],
-    'A': [-1,0,2,2,2,0], 'Am': [-1,0,2,2,1,0], 'A7': [-1,0,2,0,2,0], 'Amaj7': [-1,0,2,1,2,0], 'Am7': [-1,0,2,0,1,0], 'Asus4': [-1,0,2,2,3,0], 'Asus2': [-1,0,2,2,0,0],
-    'B': [-1,2,4,4,4,2], 'Bm': [-1,2,4,4,3,2], 'B7': [-1,2,1,2,0,2], 'Bm7': [-1,2,0,2,0,2], 'Bsus4': [-1,2,4,4,5,2],
-    'Bb': [-1,1,3,3,3,1], 'Bbm': [-1,1,3,3,2,1], 'Eb': [-1,-1,1,3,4,3], 'Ab': [4,6,6,5,4,4], 'Db': [-1,4,6,6,6,4], 'F#': [2,4,4,3,2,2], 'F#m': [2,4,4,2,2,2], 'F#m7': [2,4,2,2,2,2], 'C#m': [-1,4,6,6,5,4], 'C#m7': [-1,4,6,4,5,4], 'G#m': [4,6,6,4,4,4], 'D/F#': [2,0,0,2,3,2], 'G/B': [-1,2,0,0,3,3], 'C/E': [0,3,2,0,1,0], 'C/G': [3,3,2,0,1,0], 'F/A': [-1,0,3,2,1,1], 'A/C#': [-1,4,2,2,2,0], 'E/G#': [4,2,2,1,0,0]
+  const OPEN_STR_MIDI = [40, 45, 50, 55, 59, 64]; // E2, A2, D3, G3, B3, E4
+  const OPEN_STR_SEMI = [4, 9, 2, 7, 11, 4];
+
+  // Curated Multi-Voicing Worship & Acoustic Guitar Library
+  // Format: { tag, frets:[e6..e1], fingers:[0..4], barre:{fret,from,to}|null, tip }
+  const GUITAR_VOICINGS_DB = {
+    'C': [
+      { tag: '標準開放', frets: [-1,3,2,0,1,0], fingers: [0,3,2,0,1,0], tip: '經典木結他開放 C 和弦，清晰均衡' },
+      { tag: '敬拜開放', frets: [-1,3,2,0,3,3], fingers: [0,2,1,0,3,4], tip: '現代敬拜常用 C2/Cadd9，1、2 弦錨定共鳴（與 G/Em7/D 無縫接駁）' },
+      { tag: '簡易清亮', frets: [-1,3,2,0,3,0], fingers: [0,2,1,0,3,0], tip: '省力 Add9 按法，副歌刷弦通透自然' }
+    ],
+    'Cadd9': [
+      { tag: '敬拜開放', frets: [-1,3,2,0,3,3], fingers: [0,2,1,0,3,4], tip: 'G 調敬拜黃金指法，1、2 弦留 3 格共鳴' },
+      { tag: '標準開放', frets: [-1,3,2,0,3,0], fingers: [0,2,1,0,3,0], tip: '開放 1 弦 E 音，色彩更明亮' }
+    ],
+    'Cmaj7': [
+      { tag: '標準開放', frets: [-1,3,2,0,0,0], fingers: [0,3,2,0,0,0], tip: '極省力 2 指按法，柔和敬拜氛圍' },
+      { tag: '敬拜開放', frets: [-1,3,5,4,5,3], fingers: [0,1,3,2,4,1], barre: {fret:3,from:1,to:5}, tip: '3 把位爵士感 Cmaj7，層次細膩' }
+    ],
+    'C7': [
+      { tag: '標準開放', frets: [-1,3,2,3,1,0], fingers: [0,3,2,4,1,0], tip: '開放屬七和弦，過門推向 F 調張力十足' }
+    ],
+    'Csus4': [
+      { tag: '標準開放', frets: [-1,3,3,0,1,1], fingers: [0,3,4,0,1,1], barre: {fret:1,from:4,to:5}, tip: '掛留四度解決回 C 和弦' }
+    ],
+    'Cm': [
+      { tag: 'A型封閉', frets: [-1,3,5,5,4,3], fingers: [0,1,3,4,2,1], barre: {fret:3,from:1,to:5}, tip: '標準 3 格 A 型封閉 Cm' },
+      { tag: '簡易免橫按', frets: [-1,-1,5,5,4,3], fingers: [0,0,3,4,2,1], tip: '4 弦簡化版，免食指大橫按' }
+    ],
+    'Cm7': [
+      { tag: 'A型封閉', frets: [-1,3,5,3,4,3], fingers: [0,1,3,1,2,1], barre: {fret:3,from:1,to:5}, tip: '柔和溫暖的 3 格封閉 Cm7' },
+      { tag: '簡易免橫按', frets: [-1,3,1,3,1,-1], fingers: [0,3,1,4,2,0], tip: '低把位免大橫按清音按法' }
+    ],
+
+    'D': [
+      { tag: '標準開放', frets: [-1,-1,0,2,3,2], fingers: [0,0,0,1,3,2], tip: '標準開放 D 和弦，清脆明亮' },
+      { tag: '敬拜開放', frets: [-1,-1,0,2,3,0], fingers: [0,0,0,1,2,0], tip: '開放 1 弦 E 音（D2），現代敬拜必備空間感' },
+      { tag: '敬拜高把位', frets: [-1,5,4,0,3,0], fingers: [0,3,2,0,1,0], tip: 'D 調 C 型開放移位，低音渾厚且保留空弦共鳴' }
+    ],
+    'D2': [
+      { tag: '敬拜開放', frets: [-1,-1,0,2,3,0], fingers: [0,0,0,1,2,0], tip: '敬拜最常用開放 D2，2 指即可完成' }
+    ],
+    'Dsus2': [
+      { tag: '敬拜開放', frets: [-1,-1,0,2,3,0], fingers: [0,0,0,1,2,0], tip: '開放 1 弦共鳴，透明大氣' }
+    ],
+    'Dsus4': [
+      { tag: '標準開放', frets: [-1,-1,0,2,3,3], fingers: [0,0,0,1,3,4], tip: '接續 D 和弦製造敬拜推進張力' }
+    ],
+    'Dmaj7': [
+      { tag: '標準開放', frets: [-1,-1,0,2,2,2], fingers: [0,0,0,1,1,1], barre: {fret:2,from:3,to:5}, tip: '食指小橫按 1–3 弦，極致溫暖甜美' }
+    ],
+    'Dm': [
+      { tag: '標準開放', frets: [-1,-1,0,2,3,1], fingers: [0,0,0,2,3,1], tip: '標準開放 Dm 和弦' },
+      { tag: '敬拜開放', frets: [-1,-1,0,2,3,0], fingers: [0,0,0,1,2,0], tip: '開放 Dm(add9) 過渡音色，減少沉重感' }
+    ],
+    'Dm7': [
+      { tag: '標準開放', frets: [-1,-1,0,2,1,1], fingers: [0,0,0,2,1,1], barre: {fret:1,from:4,to:5}, tip: '食指輕壓 1、2 弦 1 格，敬拜極常用' }
+    ],
+    'D7': [
+      { tag: '標準開放', frets: [-1,-1,0,2,1,2], fingers: [0,0,0,2,1,3], tip: '經典開放屬七 D7' }
+    ],
+
+    'E': [
+      { tag: '標準開放', frets: [0,2,2,1,0,0], fingers: [0,2,3,1,0,0], tip: '全 6 弦共振，木結他最宏亮的和弦' },
+      { tag: '敬拜高把位', frets: [0,7,9,9,0,0], fingers: [0,1,3,4,0,0], tip: 'E 調現代敬拜招牌高把位！6、1、2 弦全空弦轟鳴' },
+      { tag: '敬拜開放', frets: [0,2,4,1,0,0], fingers: [0,2,4,1,0,0], tip: 'Eadd9 開放伸展音色，前奏分解極具質感' }
+    ],
+    'Em': [
+      { tag: '標準開放', frets: [0,2,2,0,0,0], fingers: [0,2,3,0,0,0], tip: '最經典全 6 弦開放 Em' },
+      { tag: '敬拜開放', frets: [0,2,2,0,3,3], fingers: [0,1,2,0,3,4], tip: 'G 調敬拜 4 指 Em7，與 G／Cadd9／D 零移位切換' }
+    ],
+    'Em7': [
+      { tag: '敬拜開放', frets: [0,2,2,0,3,3], fingers: [0,1,2,0,3,4], tip: '現代敬拜最常用 Em7，高音 1、2 弦持續共鳴' },
+      { tag: '簡易2指', frets: [0,2,2,0,3,0], fingers: [0,1,2,0,3,0], tip: '清亮開放 Em7，1 弦留空弦' },
+      { tag: '極簡1指', frets: [0,2,0,0,0,0], fingers: [0,1,0,0,0,0], tip: '單指極簡開放按法，適合快速過門' }
+    ],
+    'Esus4': [
+      { tag: '標準開放', frets: [0,2,2,2,0,0], fingers: [0,1,2,3,0,0], tip: '厚實掛留 E 音色，解決回 E 大調' }
+    ],
+    'E7': [
+      { tag: '標準開放', frets: [0,2,0,1,0,0], fingers: [0,2,0,1,0,0], tip: '2 指開放 E7，藍調／敬拜轉調過門好用' }
+    ],
+
+    'F': [
+      { tag: '標準封閉', frets: [1,3,3,2,1,1], fingers: [1,3,4,2,1,1], barre: {fret:1,from:0,to:5}, tip: '完整 6 弦 E 型大橫按，低音飽滿有力' },
+      { tag: '簡易免橫按', frets: [-1,-1,3,2,1,1], fingers: [0,0,3,2,1,1], barre: {fret:1,from:4,to:5}, tip: '4 弦小橫按 F，新手最省力正統按法' },
+      { tag: '敬拜開放', frets: [-1,-1,3,2,1,0], fingers: [0,0,3,2,1,0], tip: '零橫按 Fmaj7！1 弦空弦 E 音柔和空靈，敬拜極常用' },
+      { tag: '敬拜開放2', frets: [-1,3,3,2,1,0], fingers: [0,3,4,2,1,0], tip: 'C 調敬拜高共鳴 Fmaj7/C，接 C 和弦極順滑' }
+    ],
+    'Fmaj7': [
+      { tag: '敬拜開放', frets: [-1,-1,3,2,1,0], fingers: [0,0,3,2,1,0], tip: '零橫按經典 Fmaj7，敬拜首選' },
+      { tag: '飽滿低音', frets: [1,-1,3,2,1,0], fingers: [1,0,4,3,2,0], tip: '保留 6 弦 F 根音與 1 弦空弦 E，層次豐富' }
+    ],
+    'Fm': [
+      { tag: '標準封閉', frets: [1,3,3,1,1,1], fingers: [1,3,4,1,1,1], barre: {fret:1,from:0,to:5}, tip: '完整 1 格大橫按 Fm' },
+      { tag: '簡易免橫按', frets: [-1,-1,3,1,1,1], fingers: [0,0,3,1,1,1], barre: {fret:1,from:3,to:5}, tip: '4 弦小橫按簡化版，適合接在 F 後做大轉小' }
+    ],
+    'Fm7': [
+      { tag: '標準封閉', frets: [1,3,1,1,1,1], fingers: [1,3,1,1,1,1], barre: {fret:1,from:0,to:5}, tip: '柔和 1 格封閉 Fm7' },
+      { tag: '簡易免橫按', frets: [-1,-1,1,1,1,1], fingers: [0,0,1,1,1,1], barre: {fret:1,from:2,to:5}, tip: '單指輕按高 4 弦即可完成' }
+    ],
+
+    'G': [
+      { tag: '敬拜開放', frets: [3,2,0,0,3,3], fingers: [2,1,0,0,3,4], tip: '現代敬拜首選 4 指 G！與 Cadd9／Em7／Dsus4 無縫切換' },
+      { tag: '標準開放', frets: [3,2,0,0,0,3], fingers: [2,1,0,0,0,3], tip: '經典 3 指開放 G，2 弦 B 音清亮' },
+      { tag: '簡易開放', frets: [3,-1,0,0,0,3], fingers: [2,0,0,0,0,3], tip: '2 指極簡 G（中指順勢輕觸消音 5 弦）' }
+    ],
+    'Gsus4': [
+      { tag: '敬拜開放', frets: [3,-1,0,0,1,3], fingers: [3,0,0,0,1,4], tip: 'G 調敬拜前奏常用掛留四度' }
+    ],
+    'Gmaj7': [
+      { tag: '標準開放', frets: [3,2,0,0,0,2], fingers: [3,2,0,0,0,1], tip: '清澈開放 Gmaj7，適合安靜敬拜段' }
+    ],
+    'Gm': [
+      { tag: 'E型封閉', frets: [3,5,5,3,3,3], fingers: [1,3,4,1,1,1], barre: {fret:3,from:0,to:5}, tip: '3 格標準 E 型封閉 Gm' },
+      { tag: '簡易免橫按', frets: [-1,-1,5,3,3,3], fingers: [0,0,3,1,1,1], barre: {fret:3,from:3,to:5}, tip: '4 弦小橫按簡化 Gm' }
+    ],
+    'Gm7': [
+      { tag: 'E型封閉', frets: [3,5,3,3,3,3], fingers: [1,3,1,1,1,1], barre: {fret:3,from:0,to:5}, tip: '3 格溫暖封閉 Gm7' },
+      { tag: '簡易免橫按', frets: [3,-1,3,3,3,-1], fingers: [1,0,2,3,4,0], tip: '爵士／敬拜免大橫按按法，乾淨俐落' }
+    ],
+
+    'A': [
+      { tag: '標準開放', frets: [-1,0,2,2,2,0], fingers: [0,0,1,2,3,0], tip: '標準開放 A 大調' },
+      { tag: '敬拜開放', frets: [-1,0,2,2,0,0], fingers: [0,0,1,2,0,0], tip: 'E／A 調敬拜最愛開放 A2，溫暖清澈且只用 2 指' },
+      { tag: '敬拜高把位', frets: [-1,0,7,6,0,0], fingers: [0,0,2,1,0,0], tip: 'E 調高把位空弦 Aadd9，副歌張力絕佳' }
+    ],
+    'A2': [
+      { tag: '敬拜開放', frets: [-1,0,2,2,0,0], fingers: [0,0,1,2,0,0], tip: '敬拜必備開放 A2，1、2 弦自然共鳴' }
+    ],
+    'Asus2': [
+      { tag: '敬拜開放', frets: [-1,0,2,2,0,0], fingers: [0,0,1,2,0,0], tip: '2 指極簡空靈 A2' }
+    ],
+    'Asus4': [
+      { tag: '標準開放', frets: [-1,0,2,2,3,0], fingers: [0,0,1,2,3,0], tip: '解決回 A 或 A2 的經典掛留和弦' }
+    ],
+    'Am': [
+      { tag: '標準開放', frets: [-1,0,2,2,1,0], fingers: [0,0,2,3,1,0], tip: '標準開放 Am 和弦' },
+      { tag: '敬拜開放', frets: [-1,0,2,0,1,3], fingers: [0,0,2,0,1,4], tip: 'Am7 加上 1 弦高音 G，在 G／C 調敬拜極柔美' }
+    ],
+    'Am7': [
+      { tag: '標準開放', frets: [-1,0,2,0,1,0], fingers: [0,0,2,0,1,0], tip: '2 指開放 Am7，順手自然' },
+      { tag: '敬拜開放', frets: [-1,0,2,0,1,3], fingers: [0,0,2,0,1,4], tip: '1 弦 3 格高音延續，接 G／Cadd9 超順耳' }
+    ],
+    'Amaj7': [
+      { tag: '標準開放', frets: [-1,0,2,1,2,0], fingers: [0,0,2,1,3,0], tip: '柔和開放 Amaj7' }
+    ],
+
+    'B': [
+      { tag: '敬拜開放', frets: [-1,2,4,4,0,0], fingers: [0,1,3,4,0,0], tip: 'E 調敬拜王牌 Badd11！免大橫按且 1、2 弦空弦超好聽' },
+      { tag: 'A型封閉', frets: [-1,2,4,4,4,2], fingers: [0,1,2,3,4,1], barre: {fret:2,from:1,to:5}, tip: '標準 2 格 A 型封閉 B 大調' },
+      { tag: '簡易免橫按', frets: [-1,-1,4,4,4,2], fingers: [0,0,2,3,4,1], tip: '高 4 弦簡化版，免食指大橫按' }
+    ],
+    'Bsus4': [
+      { tag: '敬拜開放', frets: [-1,2,4,4,0,0], fingers: [0,1,3,4,0,0], tip: 'E 調開放掛留 B，共鳴極佳' }
+    ],
+    'Bm': [
+      { tag: 'A型封閉', frets: [-1,2,4,4,3,2], fingers: [0,1,3,4,2,1], barre: {fret:2,from:1,to:5}, tip: '標準 2 格封閉 Bm' },
+      { tag: '敬拜開放', frets: [-1,2,0,2,3,0], fingers: [0,1,0,2,3,0], tip: 'D 調敬拜開放 Bm7！完全免橫按，極好聽' },
+      { tag: '簡易免橫按', frets: [-1,-1,4,4,3,2], fingers: [0,0,3,4,2,1], tip: '4 弦簡化 Bm，不需大橫按' }
+    ],
+    'Bm7': [
+      { tag: '敬拜開放', frets: [-1,2,0,2,3,0], fingers: [0,1,0,2,3,0], tip: 'D／G 調敬拜最愛開放 Bm7，免橫按且空間感強' },
+      { tag: '標準開放', frets: [-1,2,0,2,0,2], fingers: [0,1,0,2,0,3], tip: '3 指開放 Bm7，清脆好按' },
+      { tag: 'A型封閉', frets: [-1,2,4,2,3,2], fingers: [0,1,3,1,2,1], barre: {fret:2,from:1,to:5}, tip: '2 格完整封閉 Bm7' }
+    ],
+    'B7': [
+      { tag: '標準開放', frets: [-1,2,1,2,0,2], fingers: [0,2,1,3,0,4], tip: '經典開放屬七 B7' }
+    ],
+
+    'F#m': [
+      { tag: '敬拜開放', frets: [2,4,4,2,0,0], fingers: [1,3,4,2,0,0], tip: 'E／A 調敬拜必備開放 F#m11，高音空弦極富氛圍' },
+      { tag: '簡易免橫按', frets: [2,-1,2,2,2,0], fingers: [1,0,2,3,4,0], tip: '免大橫按 F#m7，實戰最省力' },
+      { tag: 'E型封閉', frets: [2,4,4,2,2,2], fingers: [1,3,4,1,1,1], barre: {fret:2,from:0,to:5}, tip: '標準 2 格完整封閉 F#m' }
+    ],
+    'F#m7': [
+      { tag: '敬拜開放', frets: [2,4,4,2,0,0], fingers: [1,3,4,2,0,0], tip: 'E／A 調開放 F#m11，現代敬拜神級音色' },
+      { tag: '簡易免橫按', frets: [2,-1,2,2,2,0], fingers: [1,0,2,3,4,0], tip: 'D／A 調極順手免大橫按 F#m7' },
+      { tag: 'E型封閉', frets: [2,4,2,2,2,2], fingers: [1,3,1,1,1,1], barre: {fret:2,from:0,to:5}, tip: '標準 2 格封閉 F#m7' }
+    ],
+    'C#m': [
+      { tag: '敬拜開放', frets: [-1,4,6,6,0,0], fingers: [0,1,3,4,0,0], tip: 'E 調敬拜必學！免橫按且 1、2 弦空弦清澈動聽' },
+      { tag: 'A型封閉', frets: [-1,4,6,6,5,4], fingers: [0,1,3,4,2,1], barre: {fret:4,from:1,to:5}, tip: '標準 4 格完整封閉 C#m' },
+      { tag: '簡易免橫按', frets: [-1,-1,2,1,2,0], fingers: [0,0,2,1,3,0], tip: '低把位簡易 C#m7 替代指法' }
+    ],
+    'C#m7': [
+      { tag: '敬拜開放', frets: [-1,4,6,6,0,0], fingers: [0,1,3,4,0,0], tip: 'E 調敬拜核心按法！滑向 Badd11／A2 零難度' },
+      { tag: 'A型封閉', frets: [-1,4,6,4,5,4], fingers: [0,1,3,1,2,1], barre: {fret:4,from:1,to:5}, tip: '4 格標準封閉 C#m7' }
+    ],
+    'G#m': [
+      { tag: '敬拜開放', frets: [4,6,6,4,0,0], fingers: [1,3,4,2,0,0], tip: 'E 調開放高音弦 G#m，空間感十足' },
+      { tag: 'E型封閉', frets: [4,6,6,4,4,4], fingers: [1,3,4,1,1,1], barre: {fret:4,from:0,to:5}, tip: '標準 4 格完整封閉 G#m' },
+      { tag: '簡易免橫按', frets: [-1,-1,6,4,4,4], fingers: [0,0,3,1,1,1], barre: {fret:4,from:3,to:5}, tip: '高 4 弦簡化版' }
+    ],
+    'G#m7': [
+      { tag: '敬拜開放', frets: [4,6,6,4,0,0], fingers: [1,3,4,2,0,0], tip: 'E 調開放 G#m，免大橫按' },
+      { tag: '簡易免橫按', frets: [4,-1,4,4,4,0], fingers: [1,0,2,3,4,0], tip: '免橫按爵士／敬拜 G#m7' }
+    ],
+    'Bb': [
+      { tag: 'A型封閉', frets: [-1,1,3,3,3,1], fingers: [0,1,2,3,4,1], barre: {fret:1,from:1,to:5}, tip: '標準 1 格 A 型封閉 Bb' },
+      { tag: '簡易免橫按', frets: [-1,-1,3,3,3,1], fingers: [0,0,2,3,4,1], tip: '高 4 弦省力版，無需 1 格大橫按' },
+      { tag: '敬拜開放', frets: [-1,1,3,3,1,1], fingers: [0,1,3,4,1,1], barre: {fret:1,from:1,to:5}, tip: 'Bb2 柔美共鳴音色（建議亦可開 Capo 3 彈 G 調）' }
+    ],
+    'Eb': [
+      { tag: 'D型把位', frets: [-1,-1,1,3,4,3], fingers: [0,0,1,2,4,3], tip: '低把位清晰 Eb（或建議開 Capo 1 彈 D／Capo 3 彈 C）' },
+      { tag: 'A型封閉', frets: [-1,6,8,8,8,6], fingers: [0,1,2,3,4,1], barre: {fret:6,from:1,to:5}, tip: '6 格標準 A 型封閉 Eb' }
+    ],
+    'Ab': [
+      { tag: 'E型封閉', frets: [4,6,6,5,4,4], fingers: [1,3,4,2,1,1], barre: {fret:4,from:0,to:5}, tip: '4 格標準 E 型封閉 Ab（建議開 Capo 1 彈 G 調）' },
+      { tag: '簡易免橫按', frets: [-1,-1,6,5,4,4], fingers: [0,0,3,2,1,1], barre: {fret:4,from:4,to:5}, tip: '高 4 弦簡化版，輕鬆好按' }
+    ],
+    'Db': [
+      { tag: 'A型封閉', frets: [-1,4,6,6,6,4], fingers: [0,1,2,3,4,1], barre: {fret:4,from:1,to:5}, tip: '4 格封閉 Db（建議開 Capo 1 彈 C 調）' },
+      { tag: '簡易免橫按', frets: [-1,-1,3,1,2,1], fingers: [0,0,3,1,2,1], barre: {fret:1,from:3,to:5}, tip: '1 把位免大橫按簡化版' }
+    ],
+
+    // Worship Slash Chords (斜線低音精準指法)
+    'D/F#': [
+      { tag: '斜線低音', frets: [2,-1,0,2,3,2], fingers: [1,0,0,2,4,3], tip: '經典 D/F#！食指按 6 弦 F# 低音，G 調下行必備' },
+      { tag: '敬拜開放', frets: [2,-1,0,2,3,0], fingers: [1,0,0,2,3,0], tip: '開放 1 弦版 D2/F#，接 G → D/F# → Em7 超順滑' },
+      { tag: '4指共鳴', frets: [2,-1,0,2,3,3], fingers: [1,0,0,2,3,4], tip: '保留高音 G 延續音，G 調敬拜極流暢' }
+    ],
+    'G/B': [
+      { tag: '敬拜開放', frets: [-1,2,0,0,3,3], fingers: [0,1,0,0,3,4], tip: 'G 調敬拜必備 G/B，接 C → G/B → Am7 低音線極美' },
+      { tag: '簡易2指', frets: [-1,2,0,0,0,3], fingers: [0,1,0,0,0,3], tip: '2 指極簡開放 G/B' }
+    ],
+    'A/C#': [
+      { tag: '斜線低音', frets: [-1,4,2,2,2,0], fingers: [0,3,1,1,1,0], barre: {fret:2,from:2,to:4}, tip: 'D 調常用 A/C#，食指小橫按 2 格＋無名指壓 5 弦 C#' },
+      { tag: '敬拜開放', frets: [-1,4,2,2,0,0], fingers: [0,4,1,2,0,0], tip: '開放 A2/C#，1、2 弦空弦清澈好按' }
+    ],
+    'E/G#': [
+      { tag: '敬拜開放', frets: [4,-1,2,4,0,0], fingers: [2,0,1,3,0,0], tip: 'E 調現代敬拜首選 E/G#！免橫按且保留空弦共鳴' },
+      { tag: '斜線低音', frets: [4,2,2,1,0,0], fingers: [4,2,3,1,0,0], tip: '低把位完整 E/G#，小指壓 6 弦 4 格 G#' }
+    ],
+    'F/A': [
+      { tag: '斜線低音', frets: [-1,0,3,2,1,1], fingers: [0,0,3,2,1,1], barre: {fret:1,from:4,to:5}, tip: '5 弦空弦 A 作低音，接 Bb 或 G7 極順暢' },
+      { tag: '敬拜開放', frets: [-1,0,3,2,1,0], fingers: [0,0,3,2,1,0], tip: '零橫按 Fmaj7/A，輕柔透明' }
+    ],
+    'C/E': [
+      { tag: '斜線低音', frets: [0,3,2,0,1,0], fingers: [0,3,2,0,1,0], tip: 'C 和弦加 6 弦空弦 E 低音，接 F → C/E → Dm7 必備' },
+      { tag: '敬拜開放', frets: [0,3,2,0,3,0], fingers: [0,2,1,0,3,0], tip: 'C2/E 開放共鳴版' }
+    ],
+    'C/G': [
+      { tag: '斜線低音', frets: [3,3,2,0,1,0], fingers: [3,4,2,0,1,0], tip: '厚實 6 弦低音 G，副歌收尾氣勢磅礡' }
+    ],
+    'D/A': [
+      { tag: '斜線低音', frets: [-1,0,0,2,3,2], fingers: [0,0,0,1,3,2], tip: '5 弦空弦 A 增添飽滿低頻厚度' }
+    ],
+    'G/D': [
+      { tag: '斜線低音', frets: [-1,-1,0,0,0,3], fingers: [0,0,0,0,0,3], tip: 'D 低音持續音（Pedal D），接 D → G/D → D 必用' }
+    ],
+    'G/A': [
+      { tag: '敬拜開放', frets: [-1,0,0,0,0,3], fingers: [0,0,0,0,0,3], tip: '極簡 A11 敬拜過門，單指即可按出高級和聲' },
+      { tag: '飽滿版', frets: [-1,0,5,4,3,3], fingers: [0,0,3,2,1,1], barre: {fret:3,from:4,to:5}, tip: 'D 調副歌前經典 G/A 推向感' }
+    ],
+    'C/D': [
+      { tag: '敬拜開放', frets: [-1,-1,0,0,1,0], fingers: [0,0,0,0,1,0], tip: '單指 D11 敬拜屬和弦，G 調必備神級過門' },
+      { tag: '厚實版', frets: [-1,-1,0,5,5,3], fingers: [0,0,0,2,3,1], tip: '高把位清晰 C/D 三和弦' }
+    ],
+    'Bm/A': [
+      { tag: '斜線低音', frets: [-1,0,4,4,3,2], fingers: [0,0,3,4,2,1], tip: '5 弦空弦 A 下行貝斯線（Bm → Bm/A → G）' }
+    ],
+    'Am/G': [
+      { tag: '斜線低音', frets: [3,0,2,2,1,0], fingers: [4,0,2,3,1,0], tip: 'Am → Am/G → F 下行低音線必備' }
+    ],
+    'Em/D': [
+      { tag: '斜線低音', frets: [-1,-1,0,0,0,0], fingers: [0,0,0,0,0,0], tip: '全空弦高 4 弦！Em → Em/D → C 極流暢' }
+    ],
+    'F/C': [
+      { tag: '斜線低音', frets: [-1,3,3,2,1,1], fingers: [0,3,4,2,1,1], barre: {fret:1,from:4,to:5}, tip: 'C 持續低音下的 F 和弦' }
+    ],
+    'Dm/C': [
+      { tag: '斜線低音', frets: [-1,3,0,2,3,1], fingers: [0,3,0,2,4,1], tip: 'Dm → Dm/C → G/B 經典下行進行' }
+    ],
+    'F#m/A': [
+      { tag: '斜線低音', frets: [-1,0,4,2,2,2], fingers: [0,0,3,1,1,1], barre: {fret:2,from:3,to:5}, tip: '5 弦空弦 A 帶出柔和低音' }
+    ],
+    'B/D#': [
+      { tag: '敬拜開放', frets: [-1,6,4,4,0,0], fingers: [0,4,1,2,0,0], tip: 'E 調高把位開放 B/D#，接 E → B/D# → C#m7 超好聽' },
+      { tag: '斜線低音', frets: [-1,-1,1,4,4,2], fingers: [0,0,1,3,4,2], tip: '低把位 D# 低音按法' }
+    ]
   };
 
-  function getGuitarVoicing(info) {
-    if (OPEN_GUITAR_DB[info.name]) return OPEN_GUITAR_DB[info.name];
-    const baseRootSharp = SHARP_NOTES[info.rootSemi];
-    const baseRootFlat = FLAT_NOTES[info.rootSemi];
-    const cleanQ = (info.quality || '').replace(/\(.*?\)/g, '');
-    const candidates = [
-      baseRootSharp + cleanQ, baseRootFlat + cleanQ,
-      baseRootSharp + (cleanQ.startsWith('m') && !cleanQ.startsWith('maj') ? 'm' : ''),
-      baseRootFlat + (cleanQ.startsWith('m') && !cleanQ.startsWith('maj') ? 'm' : '')
-    ];
-    for (const c of candidates) { if (OPEN_GUITAR_DB[c]) return OPEN_GUITAR_DB[c]; }
-    const ql = cleanQ.toLowerCase();
-    const isMin = /^m(?!aj)/.test(ql);
-    const is7 = ql.includes('7') && !ql.includes('maj7');
-    const isMaj7 = ql.includes('maj7');
-    const isSus4 = ql.includes('sus4');
-    const fretE = (info.rootSemi - 4 + 12) % 12 || 12;
-    const fretA = (info.rootSemi - 9 + 12) % 12 || 12;
-    if (fretE <= fretA && fretE <= 9) {
-      const f = fretE;
-      if (isMin && is7) return [f, f+2, f, f, f, f];
-      if (isMin) return [f, f+2, f+2, f, f, f];
-      if (is7) return [f, f+2, f, f+1, f, f];
-      if (isSus4) return [f, f+2, f+2, f+2, f, f];
-      return [f, f+2, f+2, f+1, f, f];
-    } else {
-      const f = fretA <= 9 ? fretA : fretE;
-      if (isMin && is7) return [-1, f, f+2, f, f+1, f];
-      if (isMin) return [-1, f, f+2, f+2, f+1, f];
-      if (isMaj7) return [-1, f, f+2, f+1, f+2, f];
-      if (is7) return [-1, f, f+2, f, f+2, f];
-      if (isSus4) return [-1, f, f+2, f+2, f+3, f];
-      return [-1, f, f+2, f+2, f+2, f];
+  // Algorithmic Movable CAGED + Electric High Triads Generator
+  function buildMovableVoicings(info) {
+    const out = [];
+    const ql = (info.quality || '').replace(/\(.*?\)/g, '').toLowerCase();
+    const isMin = /^m(?!aj)/.test(ql) || /^min/.test(ql);
+    const isDim = ql.includes('dim') || ql.includes('°');
+    const isAug = ql.includes('aug') || ql.includes('+');
+    const isMaj7 = ql.includes('maj7') || /M7/.test(info.quality || '');
+    const is7 = ql.includes('7') && !isMaj7 && !isDim;
+    const isSus4 = ql.includes('sus4') || (ql.includes('sus') && !ql.includes('sus2'));
+    const isSus2 = ql.includes('sus2');
+
+    // 1. E-Shape Barre (root on 6th string)
+    const fE = (info.rootSemi - 4 + 12) % 12 || 12;
+    if (fE >= 1 && fE <= 10) {
+      let v;
+      if (isMin && is7) v = { frets:[fE,fE+2,fE,fE,fE,fE], fingers:[1,3,1,1,1,1], barre:{fret:fE,from:0,to:5}, tip:`${fE} 格 E 型封閉小七和弦` };
+      else if (isMin) v = { frets:[fE,fE+2,fE+2,fE,fE,fE], fingers:[1,3,4,1,1,1], barre:{fret:fE,from:0,to:5}, tip:`${fE} 格 E 型完整封閉小三和弦` };
+      else if (isMaj7) v = { frets:[fE,-1,fE+1,fE+1,fE,-1], fingers:[1,0,3,4,2,0], tip:`${fE} 格 E 型爵士／敬拜 Maj7（不需全大橫按）` };
+      else if (is7) v = { frets:[fE,fE+2,fE,fE+1,fE,fE], fingers:[1,3,1,2,1,1], barre:{fret:fE,from:0,to:5}, tip:`${fE} 格 E 型屬七封閉和弦` };
+      else if (isSus4) v = { frets:[fE,fE+2,fE+2,fE+2,fE,fE], fingers:[1,2,3,4,1,1], barre:{fret:fE,from:0,to:5}, tip:`${fE} 格 E 型 Sus4 封閉和弦` };
+      else if (isDim) v = { frets:[fE,-1,fE+1,fE-1,fE+1,-1], fingers:[2,0,3,1,4,0], tip:`${fE} 格減三和弦把位` };
+      else if (isAug) v = { frets:[fE,-1,fE+2,fE+1,fE+1,-1], fingers:[1,0,4,2,3,0], tip:`${fE} 格增三和弦把位` };
+      else v = { frets:[fE,fE+2,fE+2,fE+1,fE,fE], fingers:[1,3,4,2,1,1], barre:{fret:fE,from:0,to:5}, tip:`${fE} 格 E 型大橫按，低頻扎實` };
+      if (v.frets.every(x => x === -1 || x >= 0)) out.push({ tag: 'E型封閉', ...v });
     }
+
+    // 2. A-Shape Barre (root on 5th string)
+    const fA = (info.rootSemi - 9 + 12) % 12 || 12;
+    if (fA >= 1 && fA <= 10) {
+      let v;
+      if (isMin && is7) v = { frets:[-1,fA,fA+2,fA,fA+1,fA], fingers:[0,1,3,1,2,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型封閉小七和弦` };
+      else if (isMin) v = { frets:[-1,fA,fA+2,fA+2,fA+1,fA], fingers:[0,1,3,4,2,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型封閉小三和弦` };
+      else if (isMaj7) v = { frets:[-1,fA,fA+2,fA+1,fA+2,fA], fingers:[0,1,3,2,4,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型封閉大七和弦` };
+      else if (is7) v = { frets:[-1,fA,fA+2,fA,fA+2,fA], fingers:[0,1,3,1,4,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型屬七和弦` };
+      else if (isSus4) v = { frets:[-1,fA,fA+2,fA+2,fA+3,fA], fingers:[0,1,2,3,4,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型 Sus4` };
+      else if (isSus2) v = { frets:[-1,fA,fA+2,fA+2,fA,fA], fingers:[0,1,3,4,1,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型 Sus2 開放寬廣音色` };
+      else if (!isDim && !isAug) v = { frets:[-1,fA,fA+2,fA+2,fA+2,fA], fingers:[0,1,2,3,4,1], barre:{fret:fA,from:1,to:5}, tip:`${fA} 格 A 型大橫按，中高音清亮` };
+      if (v) out.push({ tag: 'A型封閉', ...v });
+    }
+
+    // 3. Electric Worship High Triads (Strings 1-3: G-B-e, clean upper-structure voicings!)
+    // D-shape triad (root on B string = semi 11):
+    const fTriD = ((info.rootSemi - 11 + 12) % 12);
+    const baseTriD = fTriD <= 1 ? fTriD + 12 : fTriD;
+    if (baseTriD >= 2 && baseTriD <= 11 && !isDim && !isAug) {
+      if (isMin) {
+        out.push({
+          tag: '電結他三和弦',
+          frets: [-1,-1,-1,baseTriD-1,baseTriD,baseTriD-2],
+          fingers: [0,0,0,2,3,1],
+          tip: `${baseTriD-2} 把位高音三和弦（1–3 弦），電結他清音分解／副歌悶音不搶頻段`
+        });
+      } else if (isSus4) {
+        out.push({
+          tag: '電結他三和弦',
+          frets: [-1,-1,-1,baseTriD-1,baseTriD,baseTriD],
+          fingers: [0,0,0,1,2,3],
+          tip: `${baseTriD-1} 把位高音 Sus4 三和弦，適合敬拜 Ambient Swell`
+        });
+      } else {
+        out.push({
+          tag: '電結他三和弦',
+          frets: [-1,-1,-1,baseTriD-1,baseTriD,baseTriD-1],
+          fingers: [0,0,0,1,3,2],
+          tip: `${baseTriD-1} 把位 D 型高音三和弦（只撥 1–3 弦），電結他伴奏極乾淨`
+        });
+      }
+    }
+
+    // A-shape upper triad on strings 2-4 (D-G-B) if D-triad wasn't low enough or as second electric option:
+    const fTriG = ((info.rootSemi - 7 + 12) % 12) || 12;
+    if (fTriG >= 2 && fTriG <= 10 && !isDim && !isAug && !isSus4) {
+      out.push({
+        tag: '高把位D型',
+        frets: isMin ? [-1,-1,fTriG+2,fTriG,fTriG+1,-1] : [-1,-1,fTriG+2,fTriG,fTriG+2,-1],
+        fingers: isMin ? [0,0,3,1,2,0] : [0,0,2,1,3,0],
+        tip: `${fTriG} 把位中頻三和弦（2–4 弦），適合雙結他聲部錯開`
+      });
+    }
+
+    return out;
   }
 
-  function renderGuitarSvg(info) {
-    const frets = getGuitarVoicing(info);
+  function getGuitarVoicings(info) {
+    const list = [];
+    const seen = new Set();
+    function addAll(arr) {
+      if (!arr) return;
+      for (const v of arr) {
+        const key = v.frets.join(',');
+        if (!seen.has(key)) { seen.add(key); list.push(v); }
+      }
+    }
+
+    const baseSharp = SHARP_NOTES[info.rootSemi];
+    const baseFlat = FLAT_NOTES[info.rootSemi];
+    const cleanQ = (info.quality || '').replace(/\(.*?\)/g, '');
+    const bassSharp = info.bassSemi !== null ? SHARP_NOTES[info.bassSemi] : '';
+    const bassFlat = info.bassSemi !== null ? FLAT_NOTES[info.bassSemi] : '';
+
+    // 1. Exact lookup (including slash chords & enharmonic equivalents)
+    addAll(GUITAR_VOICINGS_DB[info.name]);
+    if (info.bassSemi !== null) {
+      addAll(GUITAR_VOICINGS_DB[baseSharp + cleanQ + '/' + bassSharp]);
+      addAll(GUITAR_VOICINGS_DB[baseFlat + cleanQ + '/' + bassFlat]);
+      addAll(GUITAR_VOICINGS_DB[baseSharp + '/' + bassSharp]);
+      addAll(GUITAR_VOICINGS_DB[baseFlat + '/' + bassFlat]);
+    }
+    addAll(GUITAR_VOICINGS_DB[baseSharp + cleanQ]);
+    addAll(GUITAR_VOICINGS_DB[baseFlat + cleanQ]);
+
+    // 2. Fallback to root + m/major curated shapes if quality was exotic (e.g. add11/9)
+    if (list.length < 2) {
+      const baseQual = (cleanQ.startsWith('m') && !cleanQ.startsWith('maj')) ? 'm' : '';
+      addAll(GUITAR_VOICINGS_DB[baseSharp + baseQual]);
+      addAll(GUITAR_VOICINGS_DB[baseFlat + baseQual]);
+    }
+
+    // 3. Always enrich with algorithmic CAGED + Electric High Triads (cap at 6 best distinct voicings)
+    addAll(buildMovableVoicings(info));
+    return list.slice(0, 6);
+  }
+
+  // Persist user's favorite voicing index per chord name
+  function loadGuitarPrefs() {
+    try { return JSON.parse(localStorage.getItem('cog_guitar_prefs') || '{}'); } catch (e) { return {}; }
+  }
+  function saveGuitarPref(chordName, fretsKey) {
+    const prefs = loadGuitarPrefs();
+    prefs[chordName] = fretsKey;
+    try { localStorage.setItem('cog_guitar_prefs', JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  let guitarLabelMode = localStorage.getItem('cog_guitar_lbl') || 'fingers'; // 'fingers' | 'notes'
+
+  function renderGuitarSvg(info, voicing, labelMode) {
+    const frets = voicing.frets;
+    const fingers = voicing.fingers || [0,0,0,0,0,0];
     const played = frets.filter(f => f > 0);
     const minF = played.length ? Math.min(...played) : 1;
     const maxF = played.length ? Math.max(...played) : 4;
     const baseFret = maxF > 4 ? minF : 1;
+    const numFrets = Math.max(4, Math.min(5, maxF - baseFret + 1));
 
-    const padL = 26, padT = 22, strGap = 20, fretGap = 22;
-    const w = padL + 5 * strGap + 18;
-    const h = padT + 4 * fretGap + 16;
+    const padL = 30, padT = 26, strGap = 24, fretGap = 24;
+    const w = padL + 5 * strGap + 20;
+    const h = padT + numFrets * fretGap + 22;
+    const rootTarget = info.bassSemi !== null ? info.bassSemi : info.rootSemi;
+    const dotTextCol = state.theme === 'obsidian' ? '#090A0C' : '#FFFFFF';
     let svg = '';
+
+    // Nut or starting fret marker
     if (baseFret === 1) {
-      svg += `<line x1="${padL}" y1="${padT}" x2="${padL + 5*strGap}" y2="${padT}" stroke="currentColor" stroke-width="3.5"/>`;
+      svg += `<line x1="${padL - 1}" y1="${padT}" x2="${padL + 5*strGap + 1}" y2="${padT}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`;
     } else {
-      svg += `<text x="${padL - 8}" y="${padT + fretGap*0.7}" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent)" font-family="monospace">${baseFret}fr</text>`;
+      svg += `<text x="${padL - 8}" y="${padT + fretGap*0.66}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="monospace">${baseFret}fr</text>`;
     }
-    for (let r = 0; r <= 4; r++) {
+
+    // Horizontal fret wires
+    for (let r = 0; r <= numFrets; r++) {
       const y = padT + r * fretGap;
-      svg += `<line x1="${padL}" y1="${y}" x2="${padL + 5*strGap}" y2="${y}" stroke="var(--border-strong)" stroke-width="1.3"/>`;
+      svg += `<line x1="${padL}" y1="${y}" x2="${padL + 5*strGap}" y2="${y}" stroke="var(--border-strong)" stroke-width="1.35"/>`;
     }
+
+    // Vertical strings
     for (let s = 0; s < 6; s++) {
       const x = padL + s * strGap;
-      svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + 4*fretGap}" stroke="var(--text-muted)" stroke-width="${s < 3 ? 1.5 : 1.1}"/>`;
-      const f = frets[s];
-      if (f === -1) svg += `<text x="${x}" y="${padT - 7}" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-weight="700">×</text>`;
-      else if (f === 0) svg += `<circle cx="${x}" cy="${padT - 10}" r="4" fill="none" stroke="var(--jade)" stroke-width="1.6"/>`;
-      else {
-        const rel = f - baseFret + 1;
-        if (rel >= 1 && rel <= 4) svg += `<circle cx="${x}" cy="${padT + (rel - 0.5) * fretGap}" r="6.5" fill="var(--accent)"/>`;
+      svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + numFrets*fretGap}" stroke="var(--text-muted)" stroke-width="${s < 3 ? 1.65 : 1.15}" stroke-opacity="0.78"/>`;
+    }
+
+    // Smooth Barre Arc / Pill Bar
+    const barre = voicing.barre;
+    if (barre && barre.fret >= baseFret && barre.fret <= baseFret + numFrets - 1) {
+      const relB = barre.fret - baseFret + 1;
+      const cy = padT + (relB - 0.5) * fretGap;
+      const x1 = padL + barre.from * strGap - 8;
+      const x2 = padL + barre.to * strGap + 8;
+      svg += `<rect x="${x1}" y="${cy - 8}" width="${x2 - x1}" height="16" rx="8" fill="var(--accent)" fill-opacity="0.92"/>`;
+      if (labelMode === 'fingers') {
+        svg += `<text x="${(x1 + x2) / 2}" y="${cy + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="${dotTextCol}" font-family="sans-serif">1</text>`;
       }
     }
+
+    // Fretted Dots, Open Strings & Muted Strings
     const strNames = ['E','A','D','G','B','e'];
     for (let s = 0; s < 6; s++) {
-      svg += `<text x="${padL + s*strGap}" y="${h - 2}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="monospace">${strNames[s]}</text>`;
+      const x = padL + s * strGap;
+      const f = frets[s];
+      if (f === -1) {
+        svg += `<text x="${x}" y="${padT - 8}" text-anchor="middle" font-size="12" fill="var(--text-muted)" font-weight="700">×</text>`;
+      } else if (f === 0) {
+        const pitch = OPEN_STR_SEMI[s];
+        const isRoot = pitch === rootTarget || pitch === info.rootSemi;
+        svg += `<circle cx="${x}" cy="${padT - 11}" r="4.8" fill="${isRoot ? 'var(--jade-soft)' : 'none'}" stroke="${isRoot ? 'var(--jade)' : 'var(--text-secondary)'}" stroke-width="1.8"/>`;
+      } else {
+        const rel = f - baseFret + 1;
+        if (rel >= 1 && rel <= numFrets) {
+          const cy = padT + (rel - 0.5) * fretGap;
+          const pitch = (OPEN_STR_SEMI[s] + f) % 12;
+          const isRoot = pitch === rootTarget || pitch === info.rootSemi;
+          const inBarre = barre && f === barre.fret && s >= barre.from && s <= barre.to;
+          if (!inBarre || isRoot || labelMode === 'notes') {
+            svg += `<circle cx="${x}" cy="${cy}" r="8.2" fill="${isRoot ? 'var(--jade)' : 'var(--accent)'}"/>`;
+            const txt = labelMode === 'notes'
+              ? SHARP_NOTES[pitch]
+              : (fingers[s] ? String(fingers[s]) : '');
+            if (txt) {
+              svg += `<text x="${x}" y="${cy + 3.4}" text-anchor="middle" font-size="${txt.length > 1 ? 8 : 9.8}" font-weight="800" fill="${dotTextCol}" font-family="sans-serif">${txt}</text>`;
+            }
+          }
+        }
+      }
+      // Bottom string name or sounding note
+      const bottomTxt = (f >= 0 && labelMode === 'notes')
+        ? SHARP_NOTES[(OPEN_STR_SEMI[s] + f) % 12]
+        : strNames[s];
+      const bottomCol = (f >= 0 && labelMode === 'notes') ? 'var(--accent)' : 'var(--text-muted)';
+      svg += `<text x="${x}" y="${h - 4}" text-anchor="middle" font-size="10" font-weight="${f >= 0 && labelMode === 'notes' ? 700 : 500}" fill="${bottomCol}" font-family="monospace">${bottomTxt}</text>`;
     }
-    return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:170px; height:auto;">${svg}</svg>`;
+
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:215px; height:auto;">${svg}</svg>`;
+  }
+
+  // Offline Warm Acoustic Guitar Strum Synthesizer (Web Audio API)
+  function playGuitarStrum(frets, capoOffset = 0) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime + 0.02;
+      let order = 0;
+      for (let s = 0; s < 6; s++) {
+        const f = frets[s];
+        if (f < 0) continue;
+        const midi = OPEN_STR_MIDI[s] + f + capoOffset;
+        const freq = 440 * Math.pow(2, (midi - 69) / 12);
+        const start = now + order * 0.038;
+        order++;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, start);
+        osc2.frequency.setValueAtTime(freq * 2, start);
+
+        const osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.setValueAtTime(0.22, start);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(4200, freq * 8), start);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(360, freq * 1.4), start + 1.35);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.16, start + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + 1.55);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(start);
+        osc2.start(start);
+        osc1.stop(start + 1.6);
+        osc2.stop(start + 1.6);
+      }
+    } catch (e) {}
   }
 
   /* =========================================================
@@ -4686,32 +5321,132 @@
     renderProSheetControls();
   }
 
-  // --- Chord Diagram Modal ---
+  // --- Interactive Chord Diagram Modal (Piano + Multi-Voicing Guitar + Offline Strum) ---
   function openChordModal(chordStr) {
     const info = parseChordIntervals(chordStr);
     if (!info) return;
+
+    const voicings = getGuitarVoicings(info);
+    const prefs = loadGuitarPrefs();
+    let vIdx = 0;
+    if (prefs[info.name]) {
+      const savedIdx = voicings.findIndex(v => v.frets.join(',') === prefs[info.name]);
+      if (savedIdx !== -1) vIdx = savedIdx;
+    }
+
     const noteNames = info.notes.map(n => SHARP_NOTES[n]).join(' · ');
     const bassText = info.bassSemi !== null ? ` ｜ BASS ${SHARP_NOTES[info.bassSemi]}` : '';
     document.getElementById('chordModalTitle').textContent = info.name;
     document.getElementById('chordModalNotes').textContent = `組成音：${noteNames}${bassText}`;
-    document.getElementById('chordModalBody').innerHTML = `
-      <div class="chord-diagram-grid">
-        <div class="diagram-card">
-          <h4>
-            <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="14"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="17" y1="4" x2="17" y2="14"/></svg>
-            鋼琴按鍵參考（翡翠綠＝低音 / 銅金＝和弦音）
-          </h4>
-          ${renderPianoSvg(info)}
+
+    // Capo-aware indicator when user has Capo enabled on the current song
+    const capoEl = document.getElementById('chordModalCapo');
+    if (capoEl) {
+      if (state.capoFret > 0) {
+        const soundingChord = transposeChord(info.name, state.capoFret, FLAT_PREFERRED_KEYS.has(getCurrentTargetKey(getSong(state.selectedCode))));
+        capoEl.innerHTML = `<span class="chord-capo-badge">CAPO ${state.capoFret} · 彈 ${escapeHtml(info.name)} 指法 → 實際音高 ${escapeHtml(soundingChord)}</span>`;
+      } else {
+        capoEl.innerHTML = '';
+      }
+    }
+
+    const body = document.getElementById('chordModalBody');
+    const pianoSvg = renderPianoSvg(info);
+
+    function renderModalBody() {
+      const curV = voicings[vIdx] || voicings[0];
+      const curKey = curV.frets.join(',');
+      const isPinned = loadGuitarPrefs()[info.name] === curKey;
+      const fretsDisplay = curV.frets.map(f => f < 0 ? 'x' : String(f)).join(' ');
+
+      body.innerHTML = `
+        <div class="chord-diagram-grid">
+          <div class="diagram-card">
+            <div class="diagram-card-head">
+              <h4>
+                <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="14"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="17" y1="4" x2="17" y2="14"/></svg>
+                鋼琴按鍵參考
+              </h4>
+            </div>
+            ${pianoSvg}
+            <div class="diagram-legend">
+              <span><i class="legend-dot" style="background:var(--jade);"></i>低音／根音</span>
+              <span><i class="legend-dot" style="background:var(--accent);"></i>和弦組成音</span>
+            </div>
+          </div>
+
+          <div class="diagram-card">
+            <div class="diagram-card-head">
+              <h4>
+                <svg class="svg-ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                結他指法（${voicings.length} 種）
+              </h4>
+              <div class="guitar-head-tools">
+                <div class="gtool-seg" id="guitarLblSeg">
+                  <button data-glbl="fingers" class="${guitarLabelMode === 'fingers' ? 'active' : ''}">手指</button>
+                  <button data-glbl="notes" class="${guitarLabelMode === 'notes' ? 'active' : ''}">音名</button>
+                </div>
+                <button class="gstrum-btn" id="btnGuitarStrum" title="離線撥弦試聽此指法音色">
+                  <svg class="svg-ic sm" style="width:12px;height:12px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  試聽
+                </button>
+              </div>
+            </div>
+
+            <div class="guitar-voicing-tabs" id="guitarVoicingTabs">
+              ${voicings.map((v, i) => `
+                <button class="gvoicing-chip ${i === vIdx ? 'active' : ''}" data-vidx="${i}">${escapeHtml(v.tag)}</button>
+              `).join('')}
+            </div>
+
+            ${renderGuitarSvg(info, curV, guitarLabelMode)}
+
+            <div class="guitar-tip">
+              ${escapeHtml(curV.tip || '')}
+              <span style="display:block; font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); margin-top:2px;">指板格位：${escapeHtml(fretsDisplay)}</span>
+            </div>
+
+            <div class="guitar-voicing-footer">
+              <div class="guitar-nav-group">
+                <button class="guitar-nav-btn" id="btnPrevVoicing" title="上一個指法">‹</button>
+                <span>${vIdx + 1} / ${voicings.length}</span>
+                <button class="guitar-nav-btn" id="btnNextVoicing" title="下一個指法">›</button>
+              </div>
+              <button class="gpin-btn ${isPinned ? 'pinned' : ''}" id="btnPinVoicing" title="記住這個指法作為此和弦的預設顯示">
+                <svg class="svg-ic sm ${isPinned ? 'filled' : ''}" style="width:12px;height:12px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                ${isPinned ? '已設為預設' : '設為預設'}
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="diagram-card">
-          <h4>
-            <svg class="svg-ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-            結他指法參考
-          </h4>
-          ${renderGuitarSvg(info)}
-        </div>
-      </div>
-    `;
+      `;
+
+      // Bind interactive Guitar card events
+      body.querySelectorAll('[data-vidx]').forEach(btn => {
+        btn.onclick = () => { vIdx = Number(btn.dataset.vidx); renderModalBody(); };
+      });
+      body.querySelectorAll('[data-glbl]').forEach(btn => {
+        btn.onclick = () => {
+          guitarLabelMode = btn.dataset.glbl;
+          localStorage.setItem('cog_guitar_lbl', guitarLabelMode);
+          renderModalBody();
+        };
+      });
+      const btnPrev = document.getElementById('btnPrevVoicing');
+      if (btnPrev) btnPrev.onclick = () => { vIdx = (vIdx - 1 + voicings.length) % voicings.length; renderModalBody(); };
+      const btnNext = document.getElementById('btnNextVoicing');
+      if (btnNext) btnNext.onclick = () => { vIdx = (vIdx + 1) % voicings.length; renderModalBody(); };
+      const btnStrum = document.getElementById('btnGuitarStrum');
+      if (btnStrum) btnStrum.onclick = () => { playGuitarStrum(curV.frets, state.capoFret); };
+      const btnPin = document.getElementById('btnPinVoicing');
+      if (btnPin) btnPin.onclick = () => {
+        saveGuitarPref(info.name, curKey);
+        renderModalBody();
+        showToast(`已將「${curV.tag}」設為 ${info.name} 的預設指法`);
+      };
+    }
+
+    renderModalBody();
     document.getElementById('chordModal').classList.add('open');
   }
 
