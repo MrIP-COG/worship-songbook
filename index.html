@@ -505,6 +505,57 @@
     font-weight: 600;
   }
 
+  .kt-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .kt-select {
+    height: 27px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    outline: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  [data-theme="obsidian"] .kt-select { background: var(--bg-surface-2); }
+  .kt-select.active { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); }
+  .tempo-seg {
+    flex: 1;
+    display: flex;
+    padding: 2px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    gap: 2px;
+    height: 27px;
+  }
+  .tempo-seg button {
+    flex: 1;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.14s;
+    white-space: nowrap;
+  }
+  .tempo-seg button:hover { color: var(--text-primary); }
+  .tempo-seg button.active {
+    background: var(--bg-surface);
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+  [data-theme="obsidian"] .tempo-seg button.active { background: rgba(255,255,255,0.10); }
+  .piano-key-hit { cursor: pointer; transition: opacity 0.12s; }
+  .piano-key-hit:hover { opacity: 0.82; }
+
   .list-meta-bar {
     padding: 6px 16px;
     display: flex;
@@ -2793,12 +2844,38 @@
         <button class="qf-chip" data-qf="fav">收藏<span id="favCountBadge"></span></button>
         <button class="qf-chip" data-qf="recent">最近</button>
       </div>
+      <div class="kt-filter-row">
+        <select class="kt-select" id="filterKeySelect" title="按原調篩選">
+          <option value="ALL">全部調</option>
+          <option value="C">C 調</option>
+          <option value="Db">D♭ 調</option>
+          <option value="D">D 調</option>
+          <option value="Eb">E♭ 調</option>
+          <option value="E">E 調</option>
+          <option value="F">F 調</option>
+          <option value="F#">F♯ 調</option>
+          <option value="G">G 調</option>
+          <option value="Ab">A♭ 調</option>
+          <option value="A">A 調</option>
+          <option value="Bb">B♭ 調</option>
+          <option value="B">B 調</option>
+        </select>
+        <div class="tempo-seg" id="filterTempoRow" title="按速度 BPM 篩選">
+          <button data-tempo="ALL" class="active">不限</button>
+          <button data-tempo="slow">慢歌</button>
+          <button data-tempo="mid">中板</button>
+          <button data-tempo="fast">快歌</button>
+        </div>
+      </div>
       <div class="cat-strip" id="catStrip"></div>
     </div>
 
     <div class="list-meta-bar">
       <span id="listCountText">SONG INDEX</span>
-      <button class="pinned-sl-all" id="btnCreateSetlist" style="display:none;">+ 新增歌單</button>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="pinned-sl-all" id="btnClearFilters" style="display:none;">清除篩選</button>
+        <button class="pinned-sl-all" id="btnCreateSetlist" style="display:none;">+ 新增歌單</button>
+      </div>
     </div>
 
     <div class="sidebar-list" id="sidebarList"></div>
@@ -2879,6 +2956,9 @@
           </button>
           <button class="icon-btn desktop-only" id="btnAddToSetlist" title="加入主日歌單">
             <svg class="svg-ic" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+          </button>
+          <button class="icon-btn desktop-only" id="btnCopyLyrics" title="一鍵複製純歌詞（去和弦，方便貼上 PPT）">
+            <svg class="svg-ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
           <button class="icon-btn desktop-only" id="btnPrint" title="列印歌譜">
             <svg class="svg-ic" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -3012,6 +3092,10 @@
       <button class="sheet-util-btn" id="btnPrintSheet">
         <svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span>列印</span>
+      </button>
+      <button class="sheet-util-btn" id="btnCopyLyricsSheet" style="grid-column: span 3;">
+        <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>複製純歌詞（去和弦 · 準備 PPT 用）</span>
       </button>
     </div>
   </div>
@@ -3548,21 +3632,76 @@
     };
   }
 
-  function renderPianoSvg(info) {
-    const whiteOrder = [0, 2, 4, 5, 7, 9, 11];
-    const blackMap = { 1: 0.65, 3: 1.65, 6: 3.65, 8: 4.65, 10: 5.65 };
-    const wKeyW = 24, wKeyH = 92, bKeyW = 15, bKeyH = 56;
-    const totalW = 14 * wKeyW;
+  // Multi-Inversion Piano Voicings (LH Bass in C3..B3 + True RH Inversions in C4..B5)
+  function getPianoVoicings(info) {
+    const bassPC = info.bassSemi !== null ? info.bassSemi : info.rootSemi;
+    const useFlats = (info.root && info.root.includes('b')) || (info.bass && info.bass.includes('b')) || [5, 10, 3, 8, 1].includes(info.rootSemi);
+    const noteName = (m) => (useFlats ? FLAT_NOTES : SHARP_NOTES)[((m % 12) + 12) % 12];
 
-    const activeSet = new Set();
-    const bassKey = info.bassSemi !== null ? info.bassSemi : info.rootSemi;
-    activeSet.add(bassKey);
-    const startOct = (info.bassSemi !== null && info.rootSemi < info.bassSemi) ? 12 : 0;
+    // Left Hand bass strictly in lower octave C3 (48) .. B3 (59)
+    const lhMidi = 48 + bassPC;
+
+    // Build close-position pitch-class intervals strictly starting from Root (0), ascending within 1 octave
+    const relSet = new Set([0]);
     for (const iv of info.intervals) {
-      let k = startOct + info.rootSemi + iv;
-      if (k >= 24) k -= 12;
-      activeSet.add(k);
+      relSet.add(((iv % 12) + 12) % 12);
     }
+    const relIntervals = Array.from(relSet).sort((a, b) => a - b); // always starts with 0 (Root)
+
+    // Root-position RH starting at C4..B4 (60..71) — strictly above LH (max 59)
+    const rootMidi = 60 + info.rootSemi;
+    const rhRoot = relIntervals.map(iv => rootMidi + iv);
+
+    const invNames = ['原位', '第一轉位', '第二轉位', '第三轉位'];
+    const maxInv = Math.min(4, rhRoot.length);
+    const out = [];
+
+    for (let inv = 0; inv < maxInv; inv++) {
+      let rh = [...rhRoot];
+      for (let k = 0; k < inv; k++) {
+        const low = rh.shift();
+        rh.push(low + 12);
+      }
+      // Keep entire RH strictly within (lhMidi, 83] (C3..B5 keyboard) while preserving inversion order
+      while (Math.max(...rh) > 83 && Math.min(...rh) - 12 > lhMidi) {
+        rh = rh.map(m => m - 12);
+      }
+      while (Math.min(...rh) <= lhMidi && Math.max(...rh) + 12 <= 83) {
+        rh = rh.map(m => m + 12);
+      }
+      // Center comfortably around middle register (C4..G5) when possible without touching LH
+      if (Math.min(...rh) >= 72 && Math.min(...rh) - 12 > lhMidi) {
+        rh = rh.map(m => m - 12);
+      }
+
+      const rhNames = rh.map(m => noteName(m)).join(' · ');
+      out.push({
+        label: invNames[inv] || `轉位 ${inv}`,
+        lhMidi,
+        rhMidis: rh,
+        useFlats,
+        tip: `左手低音：${noteName(lhMidi)} ｜ 右手（${invNames[inv]}）：${rhNames}`
+      });
+    }
+    return out;
+  }
+
+  function renderPianoSvg(info, voicing) {
+    // Full 3 octaves: C3 (48) through B5 (83) = 21 white keys so every chord & inversion fits with zero clipping!
+    const whitePCs = [0, 2, 4, 5, 7, 9, 11];
+    const blackPos = { 1: 0.64, 3: 1.64, 6: 3.64, 8: 4.64, 10: 5.64 };
+    const wKeyW = 18, wKeyH = 84, bKeyW = 11.6, bKeyH = 52;
+    const whiteList = [];
+    for (let oct = 0; oct < 3; oct++) {
+      for (let i = 0; i < 7; i++) {
+        const midi = 48 + oct * 12 + whitePCs[i];
+        whiteList.push({ midi, x: whiteList.length * wKeyW, oct, i });
+      }
+    }
+    const totalW = whiteList.length * wKeyW;
+    const lhMidi = voicing.lhMidi;
+    const rhSet = new Set(voicing.rhMidis);
+    const noteLabel = (m) => (voicing.useFlats ? FLAT_NOTES : SHARP_NOTES)[((m % 12) + 12) % 12];
 
     const chordFillW = state.theme === 'obsidian' ? '#E6B966' : '#966824';
     const chordFillB = state.theme === 'obsidian' ? '#C99B45' : '#7D551A';
@@ -3571,31 +3710,76 @@
     const textOnFill = state.theme === 'obsidian' ? '#090A0C' : '#FFFFFF';
 
     let whites = '', blacks = '';
-    for (let oct = 0; oct < 2; oct++) {
-      for (let i = 0; i < 7; i++) {
-        const semi = oct * 12 + whiteOrder[i];
-        const x = (oct * 7 + i) * wKeyW;
-        const isBass = semi === bassKey;
-        const isChord = activeSet.has(semi);
-        const fill = isBass ? bassFillW : (isChord ? chordFillW : '#FFFFFF');
-        whites += `<rect x="${x}" y="0" width="${wKeyW}" height="${wKeyH}" fill="${fill}" stroke="#9A948A" stroke-width="0.9" rx="2"/>`;
-        if (isChord || isBass) {
-          whites += `<text x="${x + wKeyW/2}" y="${wKeyH - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${textOnFill}" font-family="monospace">${SHARP_NOTES[semi % 12]}</text>`;
-        }
-      }
-      for (const [bSemiStr, pos] of Object.entries(blackMap)) {
-        const semi = oct * 12 + Number(bSemiStr);
+    for (const wk of whiteList) {
+      const isLH = wk.midi === lhMidi;
+      const isRH = rhSet.has(wk.midi);
+      const fill = isLH ? bassFillW : (isRH ? chordFillW : '#FFFFFF');
+      whites += `<g class="piano-key-hit" data-play-piano-midi="${wk.midi}">
+        <rect x="${wk.x}" y="0" width="${wKeyW}" height="${wKeyH}" fill="${fill}" stroke="#9A948A" stroke-width="0.85" rx="2"/>
+        ${(isLH || isRH) ? `<text x="${wk.x + wKeyW/2}" y="${wKeyH - 7}" text-anchor="middle" font-size="8.2" font-weight="800" fill="${textOnFill}" font-family="monospace">${noteLabel(wk.midi)}</text>` : ''}
+      </g>`;
+    }
+
+    for (let oct = 0; oct < 3; oct++) {
+      for (const [bStr, pos] of Object.entries(blackPos)) {
+        const midi = 48 + oct * 12 + Number(bStr);
         const x = (oct * 7 + pos) * wKeyW;
-        const isBass = semi === bassKey;
-        const isChord = activeSet.has(semi);
-        const fill = isBass ? bassFillB : (isChord ? chordFillB : '#1C1D21');
-        blacks += `<rect x="${x}" y="0" width="${bKeyW}" height="${bKeyH}" fill="${fill}" stroke="#090A0C" stroke-width="0.9" rx="2"/>`;
-        if (isChord || isBass) {
-          blacks += `<circle cx="${x + bKeyW/2}" cy="${bKeyH - 9}" r="3.2" fill="${textOnFill}"/>`;
-        }
+        const isLH = midi === lhMidi;
+        const isRH = rhSet.has(midi);
+        const fill = isLH ? bassFillB : (isRH ? chordFillB : '#1C1D21');
+        blacks += `<g class="piano-key-hit" data-play-piano-midi="${midi}">
+          <rect x="${x}" y="0" width="${bKeyW}" height="${bKeyH}" fill="${fill}" stroke="#090A0C" stroke-width="0.85" rx="1.8"/>
+          ${(isLH || isRH) ? `<text x="${x + bKeyW/2}" y="${bKeyH - 6}" text-anchor="middle" font-size="6.2" font-weight="800" fill="${textOnFill}" font-family="sans-serif">${noteLabel(midi)}</text>` : ''}
+        </g>`;
       }
     }
-    return `<svg viewBox="0 0 ${totalW} ${wKeyH + 2}" width="100%" style="max-width:340px; height:auto;">${whites}${blacks}</svg>`;
+    return `<svg viewBox="0 0 ${totalW} ${wKeyH + 2}" width="100%" style="max-width:385px; height:auto;">${whites}${blacks}</svg>`;
+  }
+
+  // Offline Warm Grand / Electric Piano Synthesizer (Web Audio API)
+  function playSinglePianoNote(midi, capoOffset = 0, delaySec = 0) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const start = audioCtx.currentTime + 0.015 + delaySec;
+      const freq = 440 * Math.pow(2, (midi + capoOffset - 69) / 12);
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const osc2Gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, start);
+      osc2.frequency.setValueAtTime(freq * 2, start);
+      osc2Gain.gain.setValueAtTime(0.18, start);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(3600, freq * 6), start);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.5), start + 1.5);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(0.17, start + 0.007);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + 1.75);
+
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(start);
+      osc2.start(start);
+      osc1.stop(start + 1.8);
+      osc2.stop(start + 1.8);
+    } catch (e) {}
+  }
+
+  function playPianoChord(voicing, capoOffset = 0) {
+    const allMidis = [voicing.lhMidi, ...voicing.rhMidis];
+    allMidis.forEach((m, i) => playSinglePianoNote(m, capoOffset, i * 0.018));
   }
 
   const OPEN_STR_MIDI = [40, 45, 50, 55, 59, 64]; // E2, A2, D3, G3, B3, E4
@@ -4373,6 +4557,8 @@
     sidebarMode: 'songs',      // 'songs' | 'setlists' | 'tool'
     quickFilter: 'interactive',// 'interactive' | 'all' | 'fav' | 'recent'
     category: '全部',
+    filterKey: 'ALL',
+    filterTempo: 'ALL',        // 'ALL' | 'slow' (<=76) | 'mid' (77-105) | 'fast' (>=106)
     search: '',
     listLimit: 120,
     selectedCode: '06-137',
@@ -4547,6 +4733,13 @@
     ).join('');
   }
 
+  function parseSongBpm(song) {
+    const m = /\d+/.exec(String((song && song.bpm) || ''));
+    if (!m) return null;
+    const v = parseInt(m[0], 10);
+    return (v >= 30 && v <= 220) ? v : null;
+  }
+
   function getFilteredSongs() {
     const q = normalizeSearchText(state.search.trim());
     let list = dataStore.songs;
@@ -4559,6 +4752,18 @@
     }
     return list.filter(s => {
       if (state.category !== '全部' && s.g !== state.category) return false;
+      if (state.filterKey !== 'ALL') {
+        const sSemi = noteToSemi(s.k);
+        const fSemi = noteToSemi(state.filterKey);
+        if (sSemi === null || sSemi !== fSemi) return false;
+      }
+      if (state.filterTempo !== 'ALL') {
+        const bpm = parseSongBpm(s);
+        if (bpm === null) return false;
+        if (state.filterTempo === 'slow' && bpm > 76) return false;
+        if (state.filterTempo === 'mid' && (bpm < 77 || bpm > 105)) return false;
+        if (state.filterTempo === 'fast' && bpm < 106) return false;
+      }
       if (!q) return true;
       if (!s._norm) s._norm = normalizeSearchText([s.c, s.t, s.a || '', s.k ? 'key ' + s.k : '', s.cp || ''].join(' '));
       return s._norm.includes(q);
@@ -4573,6 +4778,17 @@
     document.querySelectorAll('#quickFilterRow .qf-chip').forEach(b => {
       b.classList.toggle('active', b.dataset.qf === state.quickFilter);
     });
+    const keySel = document.getElementById('filterKeySelect');
+    if (keySel) {
+      keySel.value = state.filterKey;
+      keySel.classList.toggle('active', state.filterKey !== 'ALL');
+    }
+    document.querySelectorAll('#filterTempoRow button').forEach(b => {
+      b.classList.toggle('active', b.dataset.tempo === state.filterTempo);
+    });
+    const clearBtn = document.getElementById('btnClearFilters');
+    const hasFilter = state.sidebarMode === 'songs' && (state.category !== '全部' || state.filterKey !== 'ALL' || state.filterTempo !== 'ALL');
+    if (clearBtn) clearBtn.style.display = hasFilter ? 'inline-block' : 'none';
   }
 
   function renderSidebar() {
@@ -4620,6 +4836,7 @@
       const hasCp = Boolean(s.cp && s.cp.trim() && !s.lo);
       const active = state.view === 'song' && s.c === state.selectedCode;
       const starred = dataStore.favs.has(s.c);
+      const bpmVal = parseSongBpm(s);
       return `
         <div class="song-item ${active ? 'active' : ''}" data-code="${escapeHtml(s.c)}">
           <div class="song-item-main">
@@ -4631,6 +4848,7 @@
               ${hasCp ? `<span class="song-dot-inter" title="互動轉調譜"></span>` : ''}
               <span>${escapeHtml(s.g)}</span>
               ${s.k ? `<span style="font-family:var(--font-mono); color:var(--accent); font-weight:600;">${escapeHtml(formatKeyDisplay(s.k))}</span>` : ''}
+              ${bpmVal ? `<span style="font-family:var(--font-mono); opacity:0.8;">♩${bpmVal}</span>` : ''}
               ${s.lo ? `<span>純歌詞</span>` : ''}
             </div>
           </div>
@@ -4686,6 +4904,12 @@
           <div class="sl-manage-head">
             <div class="sl-manage-title">${escapeHtml(sl.name)}</div>
             <div class="sl-manage-actions">
+              <button class="sl-mini-btn" data-sl-copy-text="${escapeHtml(sl.id)}" title="複製 WhatsApp 文字版歌單（含調性、BPM 與連結）">
+                <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              <button class="sl-mini-btn" data-sl-copy-lyrics="${escapeHtml(sl.id)}" title="一次複製整份歌單純歌詞（準備 PPT／投影用）">
+                <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
               <button class="sl-mini-btn" data-sl-share="${escapeHtml(sl.id)}" title="複製分享連結（自動帶入歌單與調性）">
                 <svg class="svg-ic sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </button>
@@ -4747,6 +4971,14 @@
             <button class="btn-luxury secondary" data-home-share="${escapeHtml(latestSl.id)}">
               <svg class="svg-ic sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               分享歌單
+            </button>
+            <button class="btn-luxury secondary" data-home-copy-text="${escapeHtml(latestSl.id)}" title="複製文字版主日歌單到 WhatsApp（含調性與連結）">
+              <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              複製文字歌單
+            </button>
+            <button class="btn-luxury secondary" data-home-copy-lyrics="${escapeHtml(latestSl.id)}" title="一次複製全部詩歌純歌詞（準備 PPT 用）">
+              <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              複製全套歌詞
             </button>
             <button class="btn-luxury secondary" data-home-print="${escapeHtml(latestSl.id)}">
               <svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -5770,9 +6002,11 @@
     }
 
     const body = document.getElementById('chordModalBody');
-    const pianoSvg = renderPianoSvg(info);
+    const pianoVoicings = getPianoVoicings(info);
+    let pIdx = 0;
 
     function renderModalBody() {
+      const curP = pianoVoicings[pIdx] || pianoVoicings[0];
       const curV = voicings[vIdx] || voicings[0];
       const curKey = curV.frets.join(',');
       const isPinned = loadGuitarPrefs()[info.name] === curKey;
@@ -5787,13 +6021,32 @@
             <div class="diagram-card-head">
               <h4>
                 <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="14"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="17" y1="4" x2="17" y2="14"/></svg>
-                鋼琴按鍵參考
+                鋼琴按鍵（${pianoVoicings.length} 種轉位）
               </h4>
+              <div class="guitar-head-tools">
+                <button class="gstrum-btn" id="btnPianoPlay" title="離線鋼琴試聽此轉位和弦">
+                  <svg class="svg-ic sm" style="width:12px;height:12px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  試聽
+                </button>
+              </div>
             </div>
-            ${pianoSvg}
+
+            <div class="guitar-voicing-tabs" id="pianoInvTabs">
+              ${pianoVoicings.map((pv, i) => `
+                <button class="gvoicing-chip ${i === pIdx ? 'active' : ''}" data-pidx="${i}">${escapeHtml(pv.label)}</button>
+              `).join('')}
+            </div>
+
+            ${renderPianoSvg(info, curP)}
+
+            <div class="guitar-tip">
+              ${escapeHtml(curP.tip)}
+              <span style="display:block; font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); margin-top:2px;">點按琴鍵可單音試聽</span>
+            </div>
+
             <div class="diagram-legend">
-              <span><i class="legend-dot" style="background:var(--jade);"></i>低音／根音</span>
-              <span><i class="legend-dot" style="background:var(--accent);"></i>和弦組成音</span>
+              <span><i class="legend-dot" style="background:var(--jade);"></i>左手低音 (LH)</span>
+              <span><i class="legend-dot" style="background:var(--accent);"></i>右手和弦 (RH)</span>
             </div>
           </div>
 
@@ -5845,6 +6098,19 @@
           </div>
         </div>
       `;
+
+      // Bind interactive Piano card events
+      body.querySelectorAll('[data-pidx]').forEach(btn => {
+        btn.onclick = () => { pIdx = Number(btn.dataset.pidx); renderModalBody(); };
+      });
+      body.querySelectorAll('[data-play-piano-midi]').forEach(el => {
+        el.onclick = e => {
+          e.stopPropagation();
+          playSinglePianoNote(Number(el.dataset.playPianoMidi), state.capoFret, 0);
+        };
+      });
+      const btnPiano = document.getElementById('btnPianoPlay');
+      if (btnPiano) btnPiano.onclick = () => playPianoChord(curP, state.capoFret);
 
       // Bind interactive Guitar card events (including single-string pluck!)
       body.querySelectorAll('[data-vidx]').forEach(btn => {
@@ -5988,6 +6254,101 @@
       modal.classList.remove('open');
       showToast(`已建立歌單「${name}」`);
     };
+  }
+
+  // --- Offline Clipboard Helper, Pure Lyrics Copy & WhatsApp Setlist Copy ---
+  function copyTextToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+      }).catch(() => fallbackCopyText(text, successMsg));
+    } else {
+      fallbackCopyText(text, successMsg);
+    }
+  }
+  function fallbackCopyText(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (e) {
+      prompt('請手動複製以下內容：', text);
+    }
+    ta.remove();
+  }
+
+  function extractPureLyrics(song) {
+    if (!song || !song.cp) return '';
+    const sections = parseChordPro(song.cp);
+    const out = [];
+    for (const sec of sections) {
+      const lyricLines = [];
+      for (const line of sec.lines) {
+        if (line.type === 'lyric') {
+          const text = line.tokens.map(tk => tk.text).join('').replace(/\s{2,}/g, ' ').trim();
+          if (text) lyricLines.push(text);
+        } else if (line.type === 'blank' && lyricLines.length && lyricLines[lyricLines.length - 1] !== '') {
+          lyricLines.push('');
+        }
+      }
+      if (lyricLines.length) {
+        if (sec.label) out.push(`[${sec.label}]`);
+        out.push(lyricLines.join('\n').trim());
+        out.push('');
+      }
+    }
+    return out.join('\n').trim();
+  }
+
+  function copyCurrentSongLyrics() {
+    const song = getSong(state.selectedCode);
+    if (!song) return;
+    const body = extractPureLyrics(song);
+    if (!body) { showToast('此詩歌尚無可複製的歌詞'); return; }
+    const full = `${song.t}（${song.c}）\n\n${body}`;
+    copyTextToClipboard(full, `已複製《${song.t}》純歌詞（已去除和弦，可直接貼上 PPT！）`);
+  }
+
+  function copySetlistWhatsApp(slId) {
+    const sl = dataStore.setlists.find(x => x.id === slId);
+    if (!sl || !sl.items.length) { showToast('歌單內尚無詩歌'); return; }
+    const spec = sl.items.map(it => it.targetKey ? `${it.code}@${it.targetKey}` : it.code).join(',');
+    const shareUrl = location.origin && location.origin !== 'null'
+      ? (location.origin + location.pathname + '#sl=' + encodeURIComponent(sl.name) + '|' + encodeURIComponent(spec))
+      : '';
+    const lines = [`【${sl.name}】`];
+    sl.items.forEach((it, idx) => {
+      const s = getSong(it.code);
+      const k = it.targetKey || (s && s.k) || '';
+      const bpm = parseSongBpm(s);
+      const meta = [k ? `Key ${k}` : '', bpm ? `${bpm} BPM` : ''].filter(Boolean).join(' · ');
+      lines.push(`${idx + 1}. ${it.code} ${s ? s.t : ''}${meta ? `（${meta}）` : ''}`);
+    });
+    if (shareUrl) lines.push('', `互動和弦譜：${shareUrl}`);
+    copyTextToClipboard(lines.join('\n'), `已複製「${sl.name}」WhatsApp 文字版歌單（含調性與連結）！`);
+  }
+
+  function copySetlistLyrics(slId) {
+    const sl = dataStore.setlists.find(x => x.id === slId);
+    if (!sl || !sl.items.length) { showToast('歌單內尚無詩歌'); return; }
+    const chunks = [`【${sl.name} · 敬拜純歌詞】`];
+    let okCount = 0;
+    sl.items.forEach((it, idx) => {
+      const s = getSong(it.code);
+      if (!s) return;
+      const lyrics = extractPureLyrics(s);
+      if (lyrics) {
+        okCount++;
+        chunks.push(`\n========== ${idx + 1}. ${s.t} (${s.c}) ==========\n${lyrics}`);
+      }
+    });
+    if (!okCount) { showToast('歌單內尚無可複製的歌詞'); return; }
+    copyTextToClipboard(chunks.join('\n'), `已複製「${sl.name}」全部 ${okCount} 首純歌詞（可直接貼上 PPT／投影軟體）！`);
   }
 
   // --- Shareable Sunday Setlist URL (#sl=...) ---
@@ -6311,6 +6672,35 @@
       renderCategoryStrip();
       renderSidebar();
     };
+    const keySel = document.getElementById('filterKeySelect');
+    if (keySel) {
+      keySel.onchange = () => {
+        state.filterKey = keySel.value || 'ALL';
+        state.listLimit = 120;
+        renderSidebar();
+      };
+    }
+    const tempoRow = document.getElementById('filterTempoRow');
+    if (tempoRow) {
+      tempoRow.onclick = e => {
+        const b = e.target.closest('button[data-tempo]');
+        if (!b) return;
+        state.filterTempo = b.dataset.tempo;
+        state.listLimit = 120;
+        renderSidebar();
+      };
+    }
+    const clearFiltersBtn = document.getElementById('btnClearFilters');
+    if (clearFiltersBtn) {
+      clearFiltersBtn.onclick = () => {
+        state.category = '全部';
+        state.filterKey = 'ALL';
+        state.filterTempo = 'ALL';
+        state.listLimit = 120;
+        renderCategoryStrip();
+        renderSidebar();
+      };
+    }
 
     // Sidebar Search
     const searchInput = document.getElementById('searchInput');
@@ -6339,10 +6729,22 @@
       const loadMore = e.target.closest('#btnLoadMore');
       if (loadMore) { state.listLimit += 150; renderSidebar(); return; }
       const switchAll = e.target.closest('#btnSwitchAll');
-      if (switchAll) { state.quickFilter = 'all'; state.category = '全部'; renderCategoryStrip(); renderSidebar(); return; }
+      if (switchAll) {
+        state.quickFilter = 'all';
+        state.category = '全部';
+        state.filterKey = 'ALL';
+        state.filterTempo = 'ALL';
+        renderCategoryStrip();
+        renderSidebar();
+        return;
+      }
       const toolKey = e.target.closest('[data-tool-key]');
       if (toolKey) { state.toolToKey = toolKey.dataset.toolKey; renderSidebar(); renderMainStage(); return; }
 
+      const copySlText = e.target.closest('[data-sl-copy-text]');
+      if (copySlText) { e.stopPropagation(); copySetlistWhatsApp(copySlText.dataset.slCopyText); return; }
+      const copySlLyrics = e.target.closest('[data-sl-copy-lyrics]');
+      if (copySlLyrics) { e.stopPropagation(); copySetlistLyrics(copySlLyrics.dataset.slCopyLyrics); return; }
       const shareBtn = e.target.closest('[data-sl-share]');
       if (shareBtn) { e.stopPropagation(); shareSetlist(shareBtn.dataset.slShare); return; }
       const printBtn = e.target.closest('[data-sl-print]');
@@ -6442,6 +6844,8 @@
     };
     document.getElementById('btnStarSong').onclick = () => toggleFavorite(state.selectedCode);
     document.getElementById('btnAddToSetlist').onclick = () => openAddToSetlistModal(state.selectedCode);
+    const btnCopyLyrics = document.getElementById('btnCopyLyrics');
+    if (btnCopyLyrics) btnCopyLyrics.onclick = copyCurrentSongLyrics;
     document.getElementById('btnPrint').onclick = () => openPrintModal('song');
     document.getElementById('btnCycleTheme').onclick = cycleTheme;
     document.getElementById('btnCycleThemeHome').onclick = cycleTheme;
@@ -6514,6 +6918,8 @@
     document.getElementById('btnEditSong').onclick = () => openEditorModal(getSong(state.selectedCode));
     document.getElementById('btnAddSetlistSheet').onclick = () => openAddToSetlistModal(state.selectedCode);
     document.getElementById('btnPrintSheet').onclick = () => openPrintModal('song');
+    const btnCopyLyricsSheet = document.getElementById('btnCopyLyricsSheet');
+    if (btnCopyLyricsSheet) btnCopyLyricsSheet.onclick = () => { copyCurrentSongLyrics(); closeProSheet(); };
 
     // Print Preview Modal events (synchronous window.print() preserves iOS Safari user gesture!)
     document.getElementById('btnClosePrintModal').onclick = () => document.getElementById('printPreviewModal').classList.remove('open');
@@ -6573,6 +6979,10 @@
         if (sl && sl.items.length) selectSong(sl.items[0].code, sl.id, sl.items[0].targetKey || null);
         return;
       }
+      const hCopyText = e.target.closest('[data-home-copy-text]');
+      if (hCopyText) { copySetlistWhatsApp(hCopyText.dataset.homeCopyText); return; }
+      const hCopyLyrics = e.target.closest('[data-home-copy-lyrics]');
+      if (hCopyLyrics) { copySetlistLyrics(hCopyLyrics.dataset.homeCopyLyrics); return; }
       const hShare = e.target.closest('[data-home-share]');
       if (hShare) { shareSetlist(hShare.dataset.homeShare); return; }
       const hPrint = e.target.closest('[data-home-print]');
@@ -6592,6 +7002,8 @@
         state.sidebarMode = 'songs';
         state.quickFilter = 'all';
         state.category = hCat.dataset.homeCat;
+        state.filterKey = 'ALL';
+        state.filterTempo = 'ALL';
         renderCategoryStrip();
         renderSidebar();
         if (window.innerWidth <= 900) openMobileSidebar();
@@ -6622,6 +7034,7 @@
       }
       if (e.target.closest('#btnHomeBrowseAll') || e.target.closest('#btnHomeOpenLib')) {
         state.sidebarMode = 'songs'; state.quickFilter = 'all'; state.category = '全部';
+        state.filterKey = 'ALL'; state.filterTempo = 'ALL';
         renderCategoryStrip(); renderSidebar();
         if (window.innerWidth <= 900) openMobileSidebar();
         else searchInput.focus();
