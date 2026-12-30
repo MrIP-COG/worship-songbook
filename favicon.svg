@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#221D15"/>
+      <stop offset="65%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#0A0B0E"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0CA7B"/>
+      <stop offset="55%" stop-color="#DFB25E"/>
+      <stop offset="100%" stop-color="#BA8B3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" fill="none" stroke="url(#gold)" stroke-opacity="0.28" stroke-width="1.2"/>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rising Cross -->
+    <path d="M32 10.5V43.5M24.2 17.5H39.8" stroke-width="2.5"/>
+    <!-- Inner Open Pages -->
+    <path d="M30 27C26.5 22.8 21.8 21.4 16.8 21.8V39.5C22.2 39.2 26.8 40.5 31 44" stroke-width="2.1"/>
+    <path d="M34 27C37.5 22.8 42.2 21.4 47.2 21.8V39.5C41.8 39.2 37.2 40.5 33 44" stroke-width="2.1"/>
+    <!-- Outer Songbook Covers -->
+    <path d="M16.8 25.2H12.2V43.6H27.8" stroke-width="2"/>
+    <path d="M47.2 25.2H51.8V43.6H36.2" stroke-width="2"/>
+    <!-- Spine -->
+    <path d="M29.2 44.2C30.8 45.8 33.2 45.8 34.8 44.2" stroke-width="2.4"/>
+    <!-- Soundwave Bars -->
+    <path d="M18 49.4H46M22.5 53.2H41.5M27 56.8H37" stroke-width="2"/>
+  </g>
+</svg>
